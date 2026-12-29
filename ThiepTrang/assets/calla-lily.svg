@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 280">
+  <defs>
+    <linearGradient id="spathe" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#fffefb"/>
+      <stop offset="0.58" stop-color="#f3ece0"/>
+      <stop offset="1" stop-color="#dfd1bd"/>
+    </linearGradient>
+    <linearGradient id="stem" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#7c8f75"/>
+      <stop offset="1" stop-color="#4e5f49"/>
+    </linearGradient>
+  </defs>
+  <!-- Hoa rum trắng lớn -->
+  <g transform="translate(88 86) rotate(-18)">
+    <path d="M2 18C2 80 12 138 26 196" fill="none" stroke="url(#stem)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-2 20C-26 6-34-26-18-56-6-76 6-82 14-76 22-66 10-46 28-24 42-6 30 20 2 22Z" fill="url(#spathe)" stroke="#cbb9a1" stroke-width="1.2"/>
+    <path d="M-12-8C-4-28 4-48 12-72" fill="none" stroke="#d9cbb7" stroke-width="1"/>
+    <path d="M2 4C0-14 2-28 6-40" fill="none" stroke="#d5a84f" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M-12 6C-2 18 14 16 24 4" fill="none" stroke="#d5c6b1" stroke-width="1.1"/>
+  </g>
+  <!-- Hoa rum trắng nhỏ hơn bắt chéo nhẹ -->
+  <g transform="translate(124 132) rotate(14) scale(0.76)">
+    <path d="M2 16C-6 78-16 132-28 190" fill="none" stroke="url(#stem)" stroke-width="5" stroke-linecap="round"/>
+    <path d="M-2 20C-26 6-34-26-18-56-6-76 6-82 14-76 22-66 10-46 28-24 42-6 30 20 2 22Z" fill="url(#spathe)" stroke="#cbb9a1" stroke-width="1.2"/>
+    <path d="M2 4C0-14 2-28 6-40" fill="none" stroke="#d5a84f" stroke-width="4.5" stroke-linecap="round"/>
+    <path d="M-12 6C-2 18 14 16 24 4" fill="none" stroke="#d5c6b1" stroke-width="1.1"/>
+  </g>
+</svg>

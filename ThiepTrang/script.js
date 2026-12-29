@@ -13,13 +13,24 @@
   const end = eventTime(wedding.endTime);
   if (end <= start) end.setUTCDate(end.getUTCDate() + 1);
   const names = groom.name + " & " + bride.name;
-  const dateText = [pad(day), pad(month), year].join(" / ");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  function element(tag, content) {
+  function element(tag, content, className) {
     const node = document.createElement(tag);
     if (content != null) node.textContent = content;
+    if (className) node.className = className;
     return node;
+  }
+
+  function svgUse(id, className) {
+    const ns = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(ns, "svg");
+    svg.setAttribute("class", className);
+    svg.setAttribute("aria-hidden", "true");
+    const use = document.createElementNS(ns, "use");
+    use.setAttribute("href", "#" + id);
+    svg.append(use);
+    return svg;
   }
 
   function initial(person) {
@@ -43,7 +54,7 @@
   }
 
   document.title = text.title + " | " + names;
-  for (const key of ["texture", "branch", "pattern"]) {
+  for (const key of ["texture", "branch"]) {
     const image = config[key] ? "url(" + JSON.stringify(config[key]) + ")" : "none";
     document.documentElement.style.setProperty("--" + key, image);
   }
@@ -53,57 +64,88 @@
   all("[data-side]").forEach(el => { el.textContent = config[el.dataset.side].side; });
   all("[data-guest]").forEach(el => { el.textContent = guest || text.defaultGuest; });
   all("[data-names]").forEach(el => {
-    el.append(element("span", groom.name), " & ", element("span", bride.name));
-  });
-  all("[data-date]").forEach(el => {
-    el.dateTime = wedding.date;
-    el.textContent = dateText;
+    el.append(element("span", groom.name), " ", element("span", bride.name));
   });
 
-  // Dải ruy-băng chữ chạy lặp liền mạch
-  const marqueeLine = [text.saveDate, names, dateText, wedding.venue].filter(Boolean).join("   —   ") + "   —";
-  $("#marquee-a").textContent = marqueeLine;
-  $("#marquee-b").textContent = marqueeLine;
+  // Tên xếp chéo trên phong bì đỏ rượu màn mở đầu
+  const coverNames = $("#cover-names");
+  coverNames.append(element("span", groom.name, "name-top"), element("span", bride.name, "name-bottom"));
 
-  // Monogram editorial tách chữ cái đầu từ tên đôi uyên ương
-  $("#mono-left").textContent = initial(groom);
-  $("#mono-right").textContent = initial(bride);
+  $("#badge-date").dateTime = wedding.date;
+  $("#badge-date").textContent = [pad(day), pad(month), year].join(".");
+  $("#monogram").textContent = initial(groom) + initial(bride);
 
   const art = $(".envelope-art");
   art.toggleAttribute("hidden", config.useSvgEnvelope === false);
   photo($("#envelope-img"), config.envelope, "", () => art.removeAttribute("hidden"));
 
-  if (config.petals) {
-    const petals = $("#petals");
-    [6, 18, 32, 71, 84, 92].forEach((left, i) => {
-      const dot = element("i");
-      dot.style.left = left + "%";
-      dot.style.animationDelay = -(i * 5.8) + "s";
-      dot.style.animationDuration = (19 + (i % 3) * 4) + "s";
-      petals.append(dot);
-    });
-    petals.hidden = false;
-  }
-
-  photo($("#cover"), config.cover, config.coverAlt, () => { $(".hero").classList.add("no-cover"); });
-  photo($("#closing-img"), config.closingPhoto || config.cover, config.closingAlt || config.coverAlt, () => {
-    $(".closing-photo").style.minHeight = "260px";
+  // Cặp Polaroid trồi lên từ bên trái túi phong bì
+  const polaroidItems = (Array.isArray(config.polaroids) && config.polaroids.length
+    ? config.polaroids
+    : config.album.slice(0, 2)
+  ).filter(item => item && item.src).slice(0, 2);
+  polaroidItems.forEach(item => {
+    const box = element("div", null, "mini-pol");
+    const img = element("img");
+    img.loading = "lazy";
+    box.append(img);
+    $("#polaroids").append(box);
+    photo(img, item.src, item.alt || "", () => box.remove());
   });
 
-  for (const person of [groom, bride]) {
-    const card = $("#person").content.firstElementChild.cloneNode(true);
-    card.className = person === groom ? "anim-left d-2" : "anim-right d-3";
-    photo(card.querySelector("img"), person.photo, person.fullName, () => {
-      card.querySelector(".arch-frame").hidden = true;
+  // 3 dải ảnh tràn viền xen kẽ
+  const bands = Array.isArray(config.bandPhotos) ? config.bandPhotos : [];
+  ["#band-1", "#band-2", "#band-3"].forEach((sel, i) => {
+    const img = $(sel);
+    const data = bands[i] || config.album[i];
+    photo(img, data && data.src, (data && data.alt) || config.coverAlt, () => {
+      img.closest(".photo-band").hidden = true;
     });
-    card.querySelector("small").textContent = person.role;
-    card.querySelector("h3").textContent = person.fullName;
-    card.querySelector("h4").textContent = person.side;
-    person.parents.forEach(line => card.querySelector(".parents").append(element("p", line)));
-    $("#couple").append(card);
+  });
+
+  photo($("#timeline-photo"), config.timelinePhoto || config.cover, config.timelineAlt || config.coverAlt, () => {
+    $(".timeline-polaroid").hidden = true;
+  });
+  photo($("#closing-img"), config.closingPhoto || config.cover, config.closingAlt || config.coverAlt, () => {
+    $(".closing-photo").style.minHeight = "280px";
+  });
+
+  // Hai cột gia đình
+  for (const person of [groom, bride]) {
+    const col = $("#family-col").content.firstElementChild.cloneNode(true);
+    col.querySelector("h3").textContent = person.side;
+    person.parents.forEach(line => col.querySelector(".parents").append(element("p", line)));
+    $("#parents-grid").append(col);
   }
 
-  // Nhạc nền MP3 cục bộ (chỉ phát trong thao tác mở thiệp)
+  // Hai ảnh chân dung xếp chồng bên phải Story of love
+  for (const person of [groom, bride]) {
+    const fig = $("#person").content.firstElementChild.cloneNode(true);
+    photo(fig.querySelector("img"), person.photo, person.fullName, () => fig.remove());
+    fig.querySelector("figcaption").textContent = person.role + " " + person.name;
+    $("#couple").append(fig);
+  }
+
+  // 3 chương chuyện tình cách nhau bằng trái tim ren mini
+  const storyList = Array.isArray(config.story) ? config.story : [];
+  if (!storyList.length) {
+    $("#story-chapters").hidden = true;
+  } else {
+    storyList.forEach((chapter, idx) => {
+      if (idx > 0) {
+        const div = element("div", null, "chapter-divider");
+        div.setAttribute("aria-hidden", "true");
+        div.append(svgUse("heart-mini", "icon"));
+        $("#story-chapters").append(div);
+      }
+      const artEl = element("article", null, "story-chapter anim-up");
+      const heading = [chapter.year, chapter.title].filter(Boolean).join(" — ");
+      artEl.append(element("h3", heading), element("p", chapter.body));
+      $("#story-chapters").append(artEl);
+    });
+  }
+
+  // Nhạc nền MP3 cục bộ (chỉ phát trong thao tác mở phong bì)
   const music = $("#music");
   const sound = $("#sound");
   const player = $(".player");
@@ -270,18 +312,20 @@
       $("#top").focus({ preventScroll: true });
       observeSections();
       startCountdown();
-    }, reduceMotion.matches ? 0 : 560);
+    }, reduceMotion.matches ? 0 : 420);
   }
   $("#envelope").addEventListener("click", openInvitation);
   $("#open").addEventListener("click", openInvitation);
 
-  // Bộ ngày chia đôi + lịch + timeline trục giữa
+  // Mề đay bầu dục + lịch tháng trái tim + timeline nút trái tim kèm icon
+  $("#medallion-time").textContent = wedding.schedule[0].time + ", " + text.days[weekday];
   $("#split-month").textContent = text.month + " " + pad(month);
   $("#split-day").textContent = pad(day);
   $("#split-year").textContent = (text.yearLabel || "Năm") + " " + year;
   $("#event-day").dateTime = wedding.date;
   $("#event-day").textContent = text.days[weekday] + ", " + [pad(day), pad(month), year].join("/");
   $("#lunar").textContent = wedding.lunarDate;
+
   $(".month caption").textContent = text.month + " " + pad(month) + " / " + year;
   for (const name of text.weekdays) {
     const th = element("th", name);
@@ -298,19 +342,30 @@
       cell.append(element("span", d));
       if (d === day) {
         cell.className = "selected";
+        cell.append(svgUse("heart-mini", "cal-heart"));
         cell.setAttribute("aria-label", $("#event-day").textContent + " - " + text.calendarLabel);
       }
     }
   }
-  for (const { time, label } of wedding.schedule) {
-    const item = element("li");
-    item.append(element("time", time), element("span", label));
-    $("#schedule").append(item);
-  }
 
+  const fallbackIcons = ["camera-floral", "rings", "table-setting"];
+  wedding.schedule.forEach(({ time, label, icon }, idx) => {
+    const li = element("li");
+    const artWrap = element("div", null, "tl-art");
+    artWrap.append(svgUse(icon || fallbackIcons[idx % fallbackIcons.length], "icon"));
+    const node = element("div", null, "tl-node");
+    node.append(svgUse("heart-outline", "icon"));
+    const info = element("div", null, "tl-text");
+    info.append(element("time", time), element("span", label));
+    li.append(artWrap, node, info);
+    $("#schedule").append(li);
+  });
+
+  // Đếm ngược kiểu số ngăn bằng dấu hai chấm (60 : 01 : 01 : 12)
   function startCountdown() {
-    const digits = text.units.map(unit => {
-      const block = element("div");
+    const digits = text.units.map((unit, idx) => {
+      if (idx > 0) $("#countdown").append(element("span", ":", "sep"));
+      const block = element("div", null, "unit");
       const value = element("strong");
       block.append(value, element("small", unit));
       $("#countdown").append(block);
@@ -320,6 +375,7 @@
       const remaining = Math.ceil((start.getTime() - Date.now()) / 1000);
       if (remaining <= 0) {
         $("#countdown").hidden = true;
+        $("#count-title").classList.remove("sr-only");
         $("#count-title").textContent = Date.now() < end ? text.started : text.finished;
         return;
       }
@@ -402,7 +458,7 @@
     dialog.addEventListener("cancel", e => { e.preventDefault(); close(); });
   });
 
-  // Carousel album + hiệu ứng chuyển ảnh mượt + dải thumbnail
+  // Carousel album + thanh thumbnail cuộn ngang
   const box = $("#lightbox");
   const photoList = config.album.filter(item => item.src);
   const thumbs = $("#thumbs");
@@ -421,10 +477,12 @@
       slideImg.classList.add("swap");
     }
     photo(slideImg, item.src, item.alt, () => removePhoto(item));
-    $("#slide-counter").textContent = (current + 1) + " / " + photoList.length;
     $("#slide-prev").hidden = $("#slide-next").hidden = photoList.length <= 1;
     Array.from(thumbs.children).forEach((btn, i) => {
       btn.setAttribute("aria-current", String(i === current));
+      if (i === current && animate && btn.scrollIntoView) {
+        btn.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+      }
     });
   }
 
@@ -470,6 +528,8 @@
 
   $("#slide-prev").addEventListener("click", () => view(current - 1, true));
   $("#slide-next").addEventListener("click", () => view(current + 1, true));
+  $("#thumb-prev").addEventListener("click", () => view(current - 1, true));
+  $("#thumb-next").addEventListener("click", () => view(current + 1, true));
   $("#slide-open").addEventListener("click", () => {
     show(box);
     view(current, false);

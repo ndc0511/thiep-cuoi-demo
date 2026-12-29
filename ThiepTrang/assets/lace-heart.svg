@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 206">
+  <defs>
+    <path id="heartShape" d="M110 186C92 170 20 120 20 68 20 34 46 16 74 16c17 0 29 9 36 22 7-13 19-22 36-22 28 0 54 18 54 52 0 52-72 102-90 118Z"/>
+  </defs>
+  <!-- Viền ren móc đỏ rượu ngoài cùng -->
+  <use href="#heartShape" fill="none" stroke="#4e0e18" stroke-width="16" stroke-linejoin="round"/>
+  <use href="#heartShape" fill="none" stroke="#691926" stroke-width="24" stroke-dasharray="1 10.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <use href="#heartShape" fill="none" stroke="#3c0911" stroke-width="19" stroke-dasharray="2 12" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+  <!-- Viền lỗ ren trắng li ti -->
+  <use href="#heartShape" fill="none" stroke="#f9f6f1" stroke-width="2.2" stroke-dasharray="2 9" stroke-linecap="round" transform="translate(110 101) scale(1.04) translate(-110 -101)"/>
+  <!-- Mặt tim kem ấm ở trong -->
+  <use href="#heartShape" fill="#f4efe6" stroke="#c9b49d" stroke-width="1.2" transform="translate(110 101) scale(0.92) translate(-110 -101)"/>
+  <use href="#heartShape" fill="none" stroke="#4e0e18" stroke-width="0.9" stroke-dasharray="3 4" opacity="0.45" transform="translate(110 101) scale(0.86) translate(-110 -101)"/>
+</svg>
