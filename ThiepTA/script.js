@@ -267,7 +267,7 @@
         entry.target.classList.add("in-view");
         observer.unobserve(entry.target);
       }
-    }, { rootMargin: "0px 0px 48px", threshold: 0.05 });
+    }, { rootMargin: "0px 0px -24px", threshold: 0.02 });
     all(".reveal").forEach(section => {
       section.classList.add("waiting");
       observer.observe(section);

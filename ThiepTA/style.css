@@ -9,7 +9,7 @@
   --gold: #C5A262;
   --gold-soft: #DFC48C;
   --line: #b492576b;
-  --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-luxury: cubic-bezier(0.25, 0.85, 0.32, 1);
   --serif: "Cormorant Garamond", Georgia, serif;
   --script: "Dancing Script", "Segoe Script", cursive;
   --sans: "Be Vietnam Pro", Arial, sans-serif;
@@ -73,15 +73,15 @@ img { display: block; width: 100%; object-fit: cover; }
   100% { transform: translate(14px, 108vh) rotate(320deg); }
 }
 @keyframes luxuryUp {
-  from { opacity: 0; transform: translate3d(0, 22px, 0); }
+  from { opacity: 0; transform: translate3d(0, 40px, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @keyframes luxuryLeft {
-  from { opacity: 0; transform: translate3d(-24px, 0, 0); }
+  from { opacity: 0; transform: translate3d(-42px, 0, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @keyframes luxuryRight {
-  from { opacity: 0; transform: translate3d(24px, 0, 0); }
+  from { opacity: 0; transform: translate3d(42px, 0, 0); }
   to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
 @keyframes ruleExpand {
@@ -110,15 +110,15 @@ img { display: block; width: 100%; object-fit: cover; }
   100% { transform: translateX(260%) skewX(-22deg); opacity: 0; }
 }
 @keyframes polaroidLeft {
-  from { opacity: 0; transform: rotate(-10deg) translate3d(-20px, 16px, 0); }
+  from { opacity: 0; transform: rotate(-14deg) translate3d(-42px, 44px, 0); }
   to { opacity: 1; transform: rotate(-4deg) translateX(2px); }
 }
 @keyframes polaroidRight {
-  from { opacity: 0; transform: rotate(9deg) translate3d(20px, 40px, 0); }
+  from { opacity: 0; transform: rotate(13deg) translate3d(42px, 64px, 0); }
   to { opacity: 1; transform: rotate(3.5deg) translate(-2px, 26px); }
 }
 @keyframes zoomSoft {
-  from { opacity: 0; transform: scale(0.92); }
+  from { opacity: 0; transform: scale(0.86); }
   to { opacity: 1; transform: scale(1); }
 }
 @keyframes ctaPulse {
@@ -310,16 +310,16 @@ img { display: block; width: 100%; object-fit: cover; }
   gap: clamp(16px, 2.8vh, 28px);
   transition: opacity .38s .26s var(--ease-luxury);
 }
-.welcome .masthead .emblem { animation: luxuryUp .85s var(--ease-luxury) both; }
-.welcome .masthead .eyebrow { animation: luxuryUp .85s .12s var(--ease-luxury) both; }
-.welcome .masthead .names span:first-child { animation: luxuryLeft .95s .22s var(--ease-luxury) both; }
-.welcome .masthead .names span:last-child { animation: luxuryRight .95s .3s var(--ease-luxury) both; }
-.welcome .masthead .date-line { animation: luxuryUp .85s .38s var(--ease-luxury) both; }
+.welcome .masthead .emblem { animation: luxuryUp 1.8s var(--ease-luxury) both; }
+.welcome .masthead .eyebrow { animation: luxuryUp 1.8s .2s var(--ease-luxury) both; }
+.welcome .masthead .names span:first-child { animation: luxuryLeft 2.1s .38s var(--ease-luxury) both; }
+.welcome .masthead .names span:last-child { animation: luxuryRight 2.1s .56s var(--ease-luxury) both; }
+.welcome .masthead .date-line { animation: luxuryUp 1.8s .72s var(--ease-luxury) both; }
 .welcome .masthead .date-line::before,
-.welcome .masthead .date-line::after { animation: ruleExpand .9s .45s var(--ease-luxury) both; }
-.welcome .addressed > p:first-child { animation: luxuryUp .85s .42s var(--ease-luxury) both; }
-.welcome .addressed .guest { animation: luxuryUp .9s .5s var(--ease-luxury) both; }
-.welcome #open { animation: luxuryUp .85s .58s var(--ease-luxury) both; }
+.welcome .masthead .date-line::after { animation: ruleExpand 1.6s .85s var(--ease-luxury) both; }
+.welcome .addressed > p:first-child { animation: luxuryUp 1.8s .82s var(--ease-luxury) both; }
+.welcome .addressed .guest { animation: luxuryUp 1.9s .98s var(--ease-luxury) both; }
+.welcome #open { animation: luxuryUp 1.8s 1.15s var(--ease-luxury) both; }
 
 .frame {
   position: absolute;
@@ -360,7 +360,7 @@ img { display: block; width: 100%; object-fit: cover; }
   display: block;
   perspective: 920px;
   transition: transform .55s var(--ease-luxury);
-  animation: zoomSoft .95s .2s var(--ease-luxury) both;
+  animation: zoomSoft 2s .32s var(--ease-luxury) both;
 }
 .envelope img { height: 100%; object-fit: contain; }
 .envelope-art {
@@ -407,20 +407,20 @@ section > h2, footer h2, dialog h2 {
 .italic { font: italic 500 21px/1.42 var(--serif); }
 
 /* Phần chờ cuộn chỉ ẩn khi IntersectionObserver hoạt động */
-.reveal { transition: opacity .85s var(--ease-luxury), transform .85s var(--ease-luxury); }
-.reveal.waiting:not(:focus-within) { opacity: 0; transform: translate3d(0, 22px, 0); }
-.reveal.in-view .anim-up { animation: luxuryUp .85s var(--ease-luxury) both; }
-.reveal.in-view .anim-left { animation: luxuryLeft .9s var(--ease-luxury) both; }
-.reveal.in-view .anim-right { animation: luxuryRight .9s var(--ease-luxury) both; }
-.reveal.in-view .anim-zoom { animation: zoomSoft .9s var(--ease-luxury) both; }
-.reveal.in-view .polaroid:first-child { animation: polaroidLeft 1.05s .18s var(--ease-luxury) both; }
-.reveal.in-view .polaroid:last-child { animation: polaroidRight 1.05s .34s var(--ease-luxury) both; }
-.reveal.in-view .d-1 { animation-delay: .1s; }
-.reveal.in-view .d-2 { animation-delay: .22s; }
-.reveal.in-view .d-3 { animation-delay: .34s; }
-.reveal.in-view .d-4 { animation-delay: .46s; }
-.reveal.in-view .d-5 { animation-delay: .58s; }
-.reveal.in-view .d-6 { animation-delay: .7s; }
+.reveal { transition: opacity 1.65s var(--ease-luxury), transform 1.65s var(--ease-luxury); }
+.reveal.waiting:not(:focus-within) { opacity: 0; transform: translate3d(0, 34px, 0); }
+.reveal.in-view .anim-up { animation: luxuryUp 2s var(--ease-luxury) both; }
+.reveal.in-view .anim-left { animation: luxuryLeft 2.1s var(--ease-luxury) both; }
+.reveal.in-view .anim-right { animation: luxuryRight 2.1s var(--ease-luxury) both; }
+.reveal.in-view .anim-zoom { animation: zoomSoft 2s var(--ease-luxury) both; }
+.reveal.in-view .polaroid:first-child { animation: polaroidLeft 2.2s .24s var(--ease-luxury) both; }
+.reveal.in-view .polaroid:last-child { animation: polaroidRight 2.3s .55s var(--ease-luxury) both; }
+.reveal.in-view .d-1 { animation-delay: .22s; }
+.reveal.in-view .d-2 { animation-delay: .46s; }
+.reveal.in-view .d-3 { animation-delay: .72s; }
+.reveal.in-view .d-4 { animation-delay: .96s; }
+.reveal.in-view .d-5 { animation-delay: 1.18s; }
+.reveal.in-view .d-6 { animation-delay: 1.4s; }
 
 /* Hero tràn viền + Ken Burns zoom nhẹ */
 .hero {
@@ -447,12 +447,12 @@ section > h2, footer h2, dialog h2 {
   z-index: 1;
 }
 .no-cover .hero-caption { padding: 92px 20px; background: none; }
-.hero .eyebrow { color: var(--gold-soft); animation: luxuryUp .85s .15s var(--ease-luxury) both; }
+.hero .eyebrow { color: var(--gold-soft); animation: luxuryUp 1.8s .22s var(--ease-luxury) both; }
 .hero .names { color: var(--ivory); margin: 10px 0 12px; }
-.hero .names span:first-child { animation: luxuryLeft .95s .28s var(--ease-luxury) both; }
-.hero .names span:last-child { animation: luxuryRight .95s .38s var(--ease-luxury) both; }
-.hero .date-line { color: var(--gold-soft); animation: luxuryUp .85s .5s var(--ease-luxury) both; }
-.hero .date-line::before, .hero .date-line::after { animation: ruleExpand .9s .58s var(--ease-luxury) both; }
+.hero .names span:first-child { animation: luxuryLeft 2.1s .42s var(--ease-luxury) both; }
+.hero .names span:last-child { animation: luxuryRight 2.1s .64s var(--ease-luxury) both; }
+.hero .date-line { color: var(--gold-soft); animation: luxuryUp 1.9s .84s var(--ease-luxury) both; }
+.hero .date-line::before, .hero .date-line::after { animation: ruleExpand 1.6s .98s var(--ease-luxury) both; }
 
 /* Cầu nối Polaroid nghiêng chồng nhẹ & chim hạc */
 .bridge {
@@ -654,10 +654,10 @@ section > h2, footer h2, dialog h2 {
 
 #schedule { list-style: none; padding: 0; margin: 28px 0; }
 #schedule li { display: grid; grid-template-columns: 38% 1fr; align-items: center; text-align: left; }
-.reveal.in-view #schedule li { animation: luxuryUp .75s var(--ease-luxury) both; }
-.reveal.in-view #schedule li:nth-child(2) { animation-delay: .16s; }
-.reveal.in-view #schedule li:nth-child(3) { animation-delay: .32s; }
-.reveal.in-view #schedule li:nth-child(4) { animation-delay: .48s; }
+.reveal.in-view #schedule li { animation: luxuryUp 1.85s var(--ease-luxury) both; }
+.reveal.in-view #schedule li:nth-child(2) { animation-delay: .3s; }
+.reveal.in-view #schedule li:nth-child(3) { animation-delay: .58s; }
+.reveal.in-view #schedule li:nth-child(4) { animation-delay: .86s; }
 #schedule time { text-align: right; font-weight: 600; color: var(--crimson); padding-right: 22px; font-variant-numeric: tabular-nums; }
 #schedule span { position: relative; border-left: 1px solid var(--gold); padding: 10px 0 10px 24px; }
 #schedule span::before {
@@ -714,12 +714,12 @@ section > h2, footer h2, dialog h2 {
   cursor: zoom-in;
   transition: transform .35s var(--ease-luxury), box-shadow .35s;
 }
-.reveal.in-view #album button { animation: zoomSoft .85s var(--ease-luxury) both; }
-.reveal.in-view #album button:nth-child(2) { animation-delay: .12s; }
-.reveal.in-view #album button:nth-child(3) { animation-delay: .22s; }
-.reveal.in-view #album button:nth-child(4) { animation-delay: .32s; }
-.reveal.in-view #album button:nth-child(5) { animation-delay: .42s; }
-.reveal.in-view #album button:nth-child(6) { animation-delay: .52s; }
+.reveal.in-view #album button { animation: zoomSoft 1.85s var(--ease-luxury) both; }
+.reveal.in-view #album button:nth-child(2) { animation-delay: .22s; }
+.reveal.in-view #album button:nth-child(3) { animation-delay: .42s; }
+.reveal.in-view #album button:nth-child(4) { animation-delay: .62s; }
+.reveal.in-view #album button:nth-child(5) { animation-delay: .82s; }
+.reveal.in-view #album button:nth-child(6) { animation-delay: 1.02s; }
 #album button:nth-child(odd) { transform: rotate(-1.2deg); }
 #album button:nth-child(even) { transform: rotate(1.2deg); }
 #album img { aspect-ratio: 1; transition: transform .45s var(--ease-luxury); }
@@ -737,12 +737,12 @@ section > h2, footer h2, dialog h2 {
 }
 .rsvp > p:not(.eyebrow) { font-size: 14px; color: var(--bronze); }
 form { display: grid; gap: 18px; text-align: left; margin: 26px auto 0; }
-.reveal.in-view form > * { animation: luxuryUp .75s var(--ease-luxury) both; }
-.reveal.in-view form > *:nth-child(2) { animation-delay: .1s; }
-.reveal.in-view form > *:nth-child(3) { animation-delay: .18s; }
-.reveal.in-view form > *:nth-child(4) { animation-delay: .26s; }
-.reveal.in-view form > *:nth-child(5) { animation-delay: .34s; }
-.reveal.in-view form > *:nth-child(6) { animation-delay: .42s; }
+.reveal.in-view form > * { animation: luxuryUp 1.8s var(--ease-luxury) both; }
+.reveal.in-view form > *:nth-child(2) { animation-delay: .2s; }
+.reveal.in-view form > *:nth-child(3) { animation-delay: .38s; }
+.reveal.in-view form > *:nth-child(4) { animation-delay: .56s; }
+.reveal.in-view form > *:nth-child(5) { animation-delay: .74s; }
+.reveal.in-view form > *:nth-child(6) { animation-delay: .92s; }
 fieldset, legend { border: 0; padding: 0; min-width: 0; }
 label, legend { font-size: 14px; font-weight: 600; color: var(--crimson); }
 label small, .gift-content small { font-size: 13px; font-weight: 400; }
