@@ -13,6 +13,7 @@
   const end = eventTime(wedding.endTime);
   if (end <= start) end.setUTCDate(end.getUTCDate() + 1);
   const names = groom.name + " & " + bride.name;
+  const dateText = [pad(day), pad(month), year].join(" / ");
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   function element(tag, content) {
@@ -42,7 +43,7 @@
   }
 
   document.title = text.title + " | " + names;
-  for (const key of ["texture", "branch"]) {
+  for (const key of ["texture", "branch", "pattern"]) {
     const image = config[key] ? "url(" + JSON.stringify(config[key]) + ")" : "none";
     document.documentElement.style.setProperty("--" + key, image);
   }
@@ -56,8 +57,13 @@
   });
   all("[data-date]").forEach(el => {
     el.dateTime = wedding.date;
-    el.textContent = [pad(day), pad(month), year].join(" / ");
+    el.textContent = dateText;
   });
+
+  // Dải ruy-băng chữ chạy lặp liền mạch
+  const marqueeLine = [text.saveDate, names, dateText, wedding.venue].filter(Boolean).join("   —   ") + "   —";
+  $("#marquee-a").textContent = marqueeLine;
+  $("#marquee-b").textContent = marqueeLine;
 
   // Monogram editorial tách chữ cái đầu từ tên đôi uyên ương
   $("#mono-left").textContent = initial(groom);
@@ -86,6 +92,7 @@
 
   for (const person of [groom, bride]) {
     const card = $("#person").content.firstElementChild.cloneNode(true);
+    card.className = person === groom ? "anim-left d-2" : "anim-right d-3";
     photo(card.querySelector("img"), person.photo, person.fullName, () => {
       card.querySelector(".arch-frame").hidden = true;
     });
@@ -228,14 +235,18 @@
   updateSound();
 
   function observeSections() {
-    if (!("IntersectionObserver" in window) || reduceMotion.matches) return;
+    if (!("IntersectionObserver" in window) || reduceMotion.matches) {
+      all(".reveal").forEach(section => section.classList.add("in-view"));
+      return;
+    }
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         entry.target.classList.remove("waiting");
+        entry.target.classList.add("in-view");
         observer.unobserve(entry.target);
       }
-    }, { rootMargin: "0px 0px 36px" });
+    }, { rootMargin: "0px 0px 48px", threshold: 0.05 });
     all(".reveal").forEach(section => {
       section.classList.add("waiting");
       observer.observe(section);
@@ -259,7 +270,7 @@
       $("#top").focus({ preventScroll: true });
       observeSections();
       startCountdown();
-    }, reduceMotion.matches ? 0 : 520);
+    }, reduceMotion.matches ? 0 : 560);
   }
   $("#envelope").addEventListener("click", openInvitation);
   $("#open").addEventListener("click", openInvitation);
@@ -391,19 +402,25 @@
     dialog.addEventListener("cancel", e => { e.preventDefault(); close(); });
   });
 
-  // Carousel album + dải thumbnail + đồng bộ lightbox
+  // Carousel album + hiệu ứng chuyển ảnh mượt + dải thumbnail
   const box = $("#lightbox");
   const photoList = config.album.filter(item => item.src);
   const thumbs = $("#thumbs");
+  const slideImg = $("#slide-img");
   let current = 0;
 
-  function syncCarousel() {
+  function syncCarousel(animate) {
     if (!photoList.length) {
       $(".gallery").hidden = true;
       return;
     }
     const item = photoList[current];
-    photo($("#slide-img"), item.src, item.alt, () => removePhoto(item));
+    if (animate && !reduceMotion.matches) {
+      slideImg.classList.remove("swap");
+      void slideImg.offsetWidth;
+      slideImg.classList.add("swap");
+    }
+    photo(slideImg, item.src, item.alt, () => removePhoto(item));
     $("#slide-counter").textContent = (current + 1) + " / " + photoList.length;
     $("#slide-prev").hidden = $("#slide-next").hidden = photoList.length <= 1;
     Array.from(thumbs.children).forEach((btn, i) => {
@@ -411,10 +428,10 @@
     });
   }
 
-  function view(index) {
+  function view(index, animate = true) {
     if (!photoList.length) return;
     current = (index + photoList.length) % photoList.length;
-    syncCarousel();
+    syncCarousel(animate);
     if (activeDialog === box) {
       const item = photoList[current];
       photo($("#enlarged"), item.src, item.alt, () => removePhoto(item));
@@ -434,7 +451,7 @@
       return;
     }
     current = Math.min(current, photoList.length - 1);
-    view(current);
+    view(current, false);
   }
 
   $(".gallery").hidden = !photoList.length;
@@ -447,18 +464,18 @@
     btn.append(img);
     thumbs.append(btn);
     photo(img, item.src, item.alt, () => removePhoto(item));
-    btn.addEventListener("click", () => view(photoList.indexOf(item)));
+    btn.addEventListener("click", () => view(photoList.indexOf(item), true));
   });
-  syncCarousel();
+  syncCarousel(false);
 
-  $("#slide-prev").addEventListener("click", () => view(current - 1));
-  $("#slide-next").addEventListener("click", () => view(current + 1));
+  $("#slide-prev").addEventListener("click", () => view(current - 1, true));
+  $("#slide-next").addEventListener("click", () => view(current + 1, true));
   $("#slide-open").addEventListener("click", () => {
     show(box);
-    view(current);
+    view(current, false);
   });
-  $("#prev").addEventListener("click", () => view(current - 1));
-  $("#next").addEventListener("click", () => view(current + 1));
+  $("#prev").addEventListener("click", () => view(current - 1, true));
+  $("#next").addEventListener("click", () => view(current + 1, true));
 
   let touchStart;
   box.addEventListener("touchstart", e => { touchStart = e.touches.length === 1 ? e.touches[0] : null; });
@@ -466,14 +483,14 @@
     if (!touchStart) return;
     const delta = e.changedTouches[0].clientX - touchStart.clientX;
     const vertical = e.changedTouches[0].clientY - touchStart.clientY;
-    if (Math.abs(delta) > Math.max(45, Math.abs(vertical))) view(current + (delta < 0 ? 1 : -1));
+    if (Math.abs(delta) > Math.max(45, Math.abs(vertical))) view(current + (delta < 0 ? 1 : -1), true);
     touchStart = null;
   });
   document.addEventListener("keydown", e => {
     if (!activeDialog) return;
     if (e.key === "Escape") { e.preventDefault(); close(); }
-    if (activeDialog === box && e.key === "ArrowLeft") view(current - 1);
-    if (activeDialog === box && e.key === "ArrowRight") view(current + 1);
+    if (activeDialog === box && e.key === "ArrowLeft") view(current - 1, true);
+    if (activeDialog === box && e.key === "ArrowRight") view(current + 1, true);
   });
 
   // Form RSVP

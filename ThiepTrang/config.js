@@ -1,5 +1,5 @@
 // Đổi nội dung thiệp tại đây, lưu tệp dưới dạng UTF-8 và tải lại trang.
-// Mẫu Giấy Linen Gập Bất Đối Xứng & Sáp Đồng (tham khảo phong cách EWedding #06/#02 & #04).
+// Mẫu Đỏ Sơn Mài Sóng Nước & Sáp Đồng (tham khảo phong cách EWedding #19 CQWedding & #06/#02 pro12).
 // Các số tài khoản và mã QR bên dưới chỉ dùng để minh họa.
 window.WEDDING = {
   DOMAIN: "https://thay-ten-mien.example/", // Đồng thời thay hai thẻ og: trong index.html.
@@ -50,10 +50,11 @@ window.WEDDING = {
     maps: "https://www.google.com/maps/search/?api=1&query=Dalat+Palace+Heritage+Hotel%2C+02+Tran+Phu%2C+Da+Lat",
   },
 
-  // Dùng bìa giấy linen gập bất đối xứng kèm con dấu sáp đồng lá cây.
+  // Dùng bìa giấy đỏ sơn mài gập bất đối xứng kèm con dấu sáp đồng lá cây.
   envelope: "",
   useSvgEnvelope: true,
-  petals: true, // Hạt sáng bụi vàng cực mảnh, tự ẩn khi thiết bị yêu cầu giảm chuyển động.
+  petals: true, // Hạt bụi sáng vàng đồng lơ lửng, tự ẩn khi giảm chuyển động.
+  pattern: "./assets/seigaiha.svg",
   branch: "./assets/moc-lan.svg",
   texture: "./assets/paper.svg",
   music: "./assets/ngay-nay-nguoi-con-gai-nay.mp3",

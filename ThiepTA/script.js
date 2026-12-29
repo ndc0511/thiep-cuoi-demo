@@ -113,6 +113,7 @@
 
   for (const person of [groom, bride]) {
     const card = $("#person").content.firstElementChild.cloneNode(true);
+    card.className = person === groom ? "anim-left d-2" : "anim-right d-3";
     photo(card.querySelector("img"), person.photo, person.fullName, () => {
       card.querySelector(".matte-frame").hidden = true;
     });
@@ -255,14 +256,18 @@
   updateSound();
 
   function observeSections() {
-    if (!("IntersectionObserver" in window) || reduceMotion.matches) return;
+    if (!("IntersectionObserver" in window) || reduceMotion.matches) {
+      all(".reveal").forEach(section => section.classList.add("in-view"));
+      return;
+    }
     const observer = new IntersectionObserver(entries => {
       for (const entry of entries) {
         if (!entry.isIntersecting) continue;
         entry.target.classList.remove("waiting");
+        entry.target.classList.add("in-view");
         observer.unobserve(entry.target);
       }
-    }, { rootMargin: "0px 0px 36px" });
+    }, { rootMargin: "0px 0px 48px", threshold: 0.05 });
     all(".reveal").forEach(section => {
       section.classList.add("waiting");
       observer.observe(section);
