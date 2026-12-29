@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F8F5EF">
+  <!-- Khi triển khai, thay trực tiếp 2 URL tuyệt đối này. Bot chia sẻ có thể không chạy JS. -->
+  <meta property="og:url" content="https://thay-ten-mien.example/">
+  <meta property="og:image" content="https://thay-ten-mien.example/assets/bia.jpg">
+  <meta property="og:type" content="website">
+  <title></title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./assets/fonts/fonts.css">
+  <link rel="stylesheet" href="./style.css">
+  <script src="./config.js" defer></script>
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="sprig" viewBox="0 0 80 48">
+      <path d="M8 38C28 24 48 16 72 12" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M26 28C22 18 28 8 38 6 38 16 34 24 26 28ZM42 20C44 10 54 4 64 6 58 16 50 20 42 20ZM36 25C44 30 52 38 52 44 42 40 36 32 36 25Z" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/>
+    </symbol>
+    <symbol id="mail" viewBox="0 0 24 24">
+      <rect x="2" y="5" width="20" height="14" rx="1"/>
+      <path d="m3 7 8 6q1 .8 2 0l8-6m-18 11 6-6m12 6-6-6"/>
+    </symbol>
+    <symbol id="note" viewBox="0 0 24 24">
+      <path d="M9 17V5l11-2v12M9 9l11-2"/>
+      <ellipse cx="6" cy="17.5" rx="3" ry="2.5"/>
+      <ellipse cx="17" cy="15.5" rx="3" ry="2.5"/>
+    </symbol>
+    <symbol id="record" viewBox="0 0 44 44">
+      <circle cx="22" cy="22" r="20.5" fill="#F8F5EF" stroke="#8b6f4e" stroke-width="1.3"/>
+      <circle cx="22" cy="22" r="15.5" fill="none" stroke="#b59e82" stroke-width="0.9" stroke-dasharray="12 6 8 18"/>
+      <circle cx="22" cy="22" r="9.5" fill="#5B4530"/>
+      <use href="#note" x="15" y="15" width="14" height="14" stroke="#F8F5EF" stroke-width="1.9"/>
+    </symbol>
+    <symbol id="tracks" viewBox="0 0 24 24">
+      <path d="M3 6h12M3 11h9M3 16h6m9 1V8l4-1"/>
+      <ellipse cx="15" cy="17.5" rx="3" ry="2.5"/>
+    </symbol>
+    <symbol id="skip" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7ZM19 5v14"/></symbol>
+    <symbol id="calendar-icon" viewBox="0 0 24 24">
+      <rect x="3" y="5" width="18" height="16" rx="1"/>
+      <path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2-2 2 2 2-2"/>
+    </symbol>
+    <symbol id="pin" viewBox="0 0 24 24">
+      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+    </symbol>
+    <symbol id="present" viewBox="0 0 24 24">
+      <path d="M4 11v10h16V11M12 7v14m0-14C2 7 6-3 12 7c6-10 10 0 0 0Z"/>
+      <rect x="2" y="7" width="20" height="4" rx="1"/>
+    </symbol>
+    <symbol id="copy" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="13" height="13" rx="1"/><path d="M16 8V5q0-2-2-2H5Q3 3 3 5v9q0 2 2 2h3"/>
+    </symbol>
+    <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="angle" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  </svg>
+
+  <div class="paper">
+    <div id="petals" aria-hidden="true" hidden></div>
+    <audio id="music" preload="none"></audio>
+
+    <div class="player" hidden>
+      <button type="button" id="sound" class="round">
+        <svg class="icon" aria-hidden="true"><use href="#record"/></svg>
+      </button>
+      <button type="button" id="pick-track" class="round" aria-controls="track-panel" aria-expanded="false" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#tracks"/></svg>
+        <svg class="icon" aria-hidden="true"><use href="#x"/></svg>
+      </button>
+      <div id="track-panel" role="group" data-label="trackPicker" hidden>
+        <button class="round" type="button" id="previous-track" data-label="previousTrack">
+          <svg class="icon" aria-hidden="true"><use href="#skip"/></svg>
+        </button>
+        <div class="track-info" aria-live="polite" aria-atomic="true">
+          <strong id="track-title"></strong>
+          <span id="track-artist"></span>
+        </div>
+        <button class="round" type="button" id="next-track" data-label="nextTrack">
+          <svg class="icon" aria-hidden="true"><use href="#skip"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mặt mở kiểu giấy linen gập bất đối xứng + con dấu sáp đồng lá cây -->
+    <header id="welcome" class="welcome">
+      <div class="fold-under" aria-hidden="true">
+        <div class="under-sprig"><svg class="icon"><use href="#sprig"/></svg></div>
+        <p class="under-date" data-date></p>
+      </div>
+
+      <div class="fold-flap" aria-hidden="false">
+        <div class="flap-inner">
+          <div class="fold-top">
+            <p class="eyebrow" data-text="saveDate"></p>
+            <p class="cover-sub" data-text="title"></p>
+            <time class="date-line" data-date></time>
+          </div>
+
+          <div class="fold-center">
+            <span class="watermark-amp" aria-hidden="true">&amp;</span>
+            <h1 class="names" data-names></h1>
+          </div>
+
+          <div class="fold-bottom">
+            <p class="invite-lead" data-text="salutation"></p>
+            <p class="guest" data-guest dir="auto"></p>
+            <button id="open" class="button" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span data-text="open"></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" id="envelope" class="wax-seal-btn" data-label="open">
+        <img id="envelope-img" alt="" fetchpriority="high">
+        <svg class="envelope-art wax-art" viewBox="0 0 88 88" aria-hidden="true" focusable="false">
+          <defs>
+            <radialGradient id="bronzeWax" cx="0.34" cy="0.28" r="0.76">
+              <stop stop-color="#ccb28e"/>
+              <stop offset="0.52" stop-color="#8b6f4e"/>
+              <stop offset="1" stop-color="#533d28"/>
+            </radialGradient>
+            <linearGradient id="bronzeRim" x1="0" y1="0" x2="1" y2="1">
+              <stop stop-color="#dfc9a8"/>
+              <stop offset="0.5" stop-color="#8a6e4c"/>
+              <stop offset="1" stop-color="#4a3623"/>
+            </linearGradient>
+          </defs>
+          <path d="M44 5C60 4 76 14 81 31S82 65 69 76 44 85 28 80 8 61 7 44 16 14 31 7 37 5 44 5Z" fill="url(#bronzeRim)" stroke="#483523" stroke-width="1.3"/>
+          <circle cx="44" cy="44" r="31" fill="url(#bronzeWax)" stroke="#4e3925" stroke-width="1.2"/>
+          <circle cx="44" cy="44" r="26.5" fill="none" stroke="#e4d1b4" stroke-width="0.9" opacity="0.7"/>
+          <path d="M44 62C44 46 44 34 44 26M44 51C36 47 32 41 33 34 39 36 43 43 44 51ZM44 46C52 42 56 36 55 29 49 31 45 38 44 46ZM44 37C39 32 39 26 44 21 49 26 49 32 44 37Z" fill="none" stroke="#f7efe2" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/>
+        </svg>
+      </button>
+    </header>
+
+    <main id="invitation" hidden>
+      <!-- 1. Hero tràn viền với khung chỉ mảnh -->
+      <section class="hero" id="top" tabindex="-1">
+        <img id="cover" alt="">
+        <div class="hero-inset" aria-hidden="true"></div>
+        <div class="hero-caption">
+          <p class="eyebrow" data-text="saveDate"></p>
+          <h1 class="names" data-names></h1>
+          <time class="date-line" data-date></time>
+        </div>
+      </section>
+
+      <!-- 2. Monogram chồng chữ + lời mời trên nền giấy trắng linen -->
+      <section class="letter reveal">
+        <div class="monogram-lockup" aria-hidden="true">
+          <span id="mono-left"></span>
+          <span class="mono-amp">&amp;</span>
+          <span id="mono-right"></span>
+        </div>
+        <div class="vertical-rule" aria-hidden="true"></div>
+        <p class="eyebrow" data-text="salutation"></p>
+        <h2 class="guest" data-guest dir="auto"></h2>
+        <p data-text="invitation"></p>
+        <p class="italic" data-text="welcome"></p>
+        <div class="sprig-divider" aria-hidden="true"><svg class="icon"><use href="#sprig"/></svg></div>
+      </section>
+
+      <!-- 3. Hai gia đình với chân dung khung vòm thanh mảnh -->
+      <section class="families reveal">
+        <p class="eyebrow" data-text="familyIntro"></p>
+        <h2 data-text="familyHeading"></h2>
+        <div id="couple"></div>
+        <template id="person">
+          <article>
+            <div class="arch-frame"><img alt="" loading="lazy"></div>
+            <small class="eyebrow"></small>
+            <h3></h3>
+            <h4></h4>
+            <div class="parents"></div>
+          </article>
+        </template>
+      </section>
+
+      <!-- 4. Ngày chung đôi + lịch vòng đồng + timeline trục giữa + đếm ngược -->
+      <section class="events reveal">
+        <p class="eyebrow" data-text="calendarLabel"></p>
+        <h2 data-text="dateHeading"></h2>
+        <div class="date-split" aria-hidden="true">
+          <span id="split-month"></span>
+          <strong id="split-day"></strong>
+          <span id="split-year"></span>
+        </div>
+        <time id="event-day"></time>
+        <p class="italic" id="lunar"></p>
+
+        <table class="month">
+          <caption></caption>
+          <thead><tr></tr></thead>
+          <tbody></tbody>
+        </table>
+
+        <h3 class="timeline-title" data-text="timelineHeading"></h3>
+        <ol id="schedule" class="timeline-axis"></ol>
+
+        <div class="timer">
+          <h3 id="count-title" data-text="countdown"></h3>
+          <div id="countdown"></div>
+        </div>
+        <button class="button outline" id="download" type="button">
+          <svg class="icon" aria-hidden="true"><use href="#calendar-icon"/></svg><span data-text="download"></span>
+        </button>
+      </section>
+
+      <!-- 5. Thẻ địa điểm viền nét đứt kiểu giấy mời văn phòng phẩm -->
+      <section class="venue reveal">
+        <div class="stationery-card">
+          <svg class="icon large" aria-hidden="true"><use href="#pin"/></svg>
+          <p class="eyebrow" data-text="venueLabel"></p>
+          <h2 id="venue"></h2>
+          <p id="room"></p>
+          <p id="address"></p>
+          <a class="button" id="maps" target="_blank" rel="noopener noreferrer" data-text="directions"></a>
+        </div>
+      </section>
+
+      <!-- 6. Carousel album có dải thumbnail chọn ảnh -->
+      <section class="gallery reveal">
+        <p class="eyebrow" data-text="photos"></p>
+        <h2 data-text="galleryHeading"></h2>
+        <div id="carousel" class="carousel">
+          <div class="carousel-stage">
+            <button type="button" id="slide-open" class="slide-button" aria-haspopup="dialog">
+              <img id="slide-img" alt="">
+            </button>
+            <button type="button" id="slide-prev" class="round nav-arrow prev" data-label="previous">
+              <svg class="icon" aria-hidden="true"><use href="#angle"/></svg>
+            </button>
+            <button type="button" id="slide-next" class="round nav-arrow next" data-label="next">
+              <svg class="icon" aria-hidden="true"><use href="#angle"/></svg>
+            </button>
+            <span id="slide-counter" class="slide-counter" aria-live="polite"></span>
+          </div>
+          <div id="thumbs" class="thumbs" role="group" data-label="photos"></div>
+        </div>
+      </section>
+
+      <!-- 7. RSVP khung chữ nhật tinh giản & nút hộp mừng -->
+      <section class="rsvp reveal">
+        <p class="eyebrow" data-text="rsvp"></p>
+        <h2 data-text="confirm"></h2>
+        <p data-text="deadline"></p>
+        <form id="rsvp">
+          <label><span data-text="name"></span>
+            <input id="full-name" name="name" autocomplete="name" required maxlength="120" data-placeholder="nameHint">
+          </label>
+          <fieldset>
+            <legend data-text="side"></legend>
+            <div class="choices">
+              <label><input type="radio" name="side" value="groom" required><span data-side="groom"></span></label>
+              <label><input type="radio" name="side" value="bride" required><span data-side="bride"></span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend data-text="attendance"></legend>
+            <div class="choices">
+              <label><input type="radio" name="attendance" value="yes" required><span data-text="yes"></span></label>
+              <label><input type="radio" name="attendance" value="no" required><span data-text="no"></span></label>
+            </div>
+          </fieldset>
+          <label class="party"><span data-text="count"></span> <small data-text="countHint"></small>
+            <input type="number" name="count" inputmode="numeric" min="1" max="99" value="1" required>
+          </label>
+          <label><span data-text="wish"></span>
+            <textarea name="wish" rows="3" maxlength="1000" data-placeholder="wishHint"></textarea>
+          </label>
+          <button class="button outline" type="submit" data-text="submit"></button>
+          <p id="reply" role="status"></p>
+        </form>
+        <button class="button" type="button" id="show-gift" aria-haspopup="dialog">
+          <svg class="icon" aria-hidden="true"><use href="#present"/></svg><span data-text="gift"></span>
+        </button>
+      </section>
+
+      <!-- 8. Ảnh nền lời cảm ơn phủ màn nâu trầm + thanh chữ ký linen -->
+      <footer class="reveal">
+        <div class="closing-photo">
+          <img id="closing-img" alt="" loading="lazy">
+          <div class="closing-scrim">
+            <h2 data-text="thanks"></h2>
+            <p data-text="farewell"></p>
+            <a href="#top" class="back" data-text="backTop"></a>
+          </div>
+        </div>
+        <div class="signature-strip">
+          <p class="names" data-names></p>
+          <time class="date-line" data-date></time>
+        </div>
+      </footer>
+    </main>
+  </div>
+
+  <dialog id="lightbox" data-label="photos">
+    <div class="viewer">
+      <button class="round close" type="button" data-label="close"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
+      <img id="enlarged" alt="">
+      <div class="navigation">
+        <button id="prev" class="round" type="button" data-label="previous"><svg class="icon" aria-hidden="true"><use href="#angle"/></svg></button>
+        <span id="position" aria-live="polite"></span>
+        <button id="next" class="round" type="button" data-label="next"><svg class="icon" aria-hidden="true"><use href="#angle"/></svg></button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="gift" aria-labelledby="gift-title">
+    <div class="gift-content">
+      <button class="round close" type="button" data-label="close"><svg class="icon" aria-hidden="true"><use href="#x"/></svg></button>
+      <h2 id="gift-title" data-text="gift"></h2>
+      <div class="tabs" role="tablist" data-label="side">
+        <button role="tab" id="groom" data-side="groom" aria-controls="bank" type="button"></button>
+        <button role="tab" id="bride" data-side="bride" aria-controls="bank" type="button"></button>
+      </div>
+      <div id="bank" role="tabpanel">
+        <img id="qr" alt="">
+        <dl>
+          <div><dt data-text="bank"></dt><dd id="bank-name"></dd></div>
+          <div><dt data-text="holder"></dt><dd id="holder"></dd></div>
+          <div><dt data-text="number"></dt><dd id="number"></dd></div>
+        </dl>
+        <button class="button" type="button" id="copy-number">
+          <svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span data-text="copy"></span>
+        </button>
+        <p id="copy-status" role="status"></p>
+      </div>
+      <small data-text="giftNote"></small>
+    </div>
+  </dialog>
+</body>
+</html>

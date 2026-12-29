@@ -1,0 +1,7 @@
+# Công cụ nội bộ, dữ liệu khách mời và mã Apps Script không đẩy lên host công khai
+.agents/
+*/tao-link.html
+*/google-apps-script.gs
+*.csv
+.DS_Store
+Thumbs.db

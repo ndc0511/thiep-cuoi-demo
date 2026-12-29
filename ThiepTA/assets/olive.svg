@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 700">
+  <defs>
+    <linearGradient id="wash" x2="0.7" y2="1">
+      <stop stop-color="#4b543c"/>
+      <stop offset=".62" stop-color="#79805e"/>
+      <stop offset="1" stop-color="#a7a382"/>
+    </linearGradient>
+    <g id="leaf">
+      <path fill="url(#wash)" d="M0 0C-6-68 68-85 119-116 101-39 46-12 0 0Z"/>
+      <path fill="none" stroke="#e7daba" stroke-width="1.3" d="M0 0Q31-52 104-101"/>
+    </g>
+    <g id="shoot">
+      <path d="M0 0Q65-67 139-227" fill="none" stroke="#656347" stroke-width="3"/>
+      <use href="#leaf" transform="translate(19 -23) rotate(-51) scale(.82)"/>
+      <use href="#leaf" transform="translate(30 -36) rotate(46) scale(.89 .8)"/>
+      <use href="#leaf" transform="translate(58 -74) rotate(-40) scale(.78)"/>
+      <use href="#leaf" transform="translate(72 -96) rotate(25) scale(.98 .76)"/>
+      <use href="#leaf" transform="translate(100 -148) rotate(-26) scale(.64)"/>
+      <use href="#leaf" transform="translate(107 -163) rotate(19) scale(.76)"/>
+      <use href="#leaf" transform="translate(129 -208) rotate(-13) scale(.88)"/>
+    </g>
+  </defs>
+  <path fill="none" stroke="#6d6247" stroke-width="5" d="M-34 684Q144 351 208 193M40 532Q140 442 227 409"/>
+  <use href="#shoot" transform="translate(201 210) scale(.64)"/>
+  <use href="#shoot" transform="translate(117 386) rotate(-39) scale(.95)"/>
+  <use href="#shoot" transform="translate(88 452) rotate(16) scale(1.28)"/>
+  <use href="#shoot" transform="translate(214 415) rotate(34) scale(.84)"/>
+  <use href="#shoot" transform="translate(31 557) rotate(-52) scale(1.4)"/>
+  <use href="#shoot" transform="translate(-16 651) rotate(47) scale(1.38)"/>
+</svg>
