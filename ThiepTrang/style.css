@@ -290,7 +290,7 @@ img { display: block; width: 100%; object-fit: cover; }
 .emblem .icon { width: 56px; height: 56px; }
 .crest-img { width: 88px; height: 88px; object-fit: contain; margin: 0 auto; }
 .divider-crest { width: 58px; height: 58px; object-fit: contain; flex-shrink: 0; }
-.ribbon-img { width: 136px; height: auto; object-fit: contain; margin: 0 auto; mix-blend-mode: multiply; }
+.ribbon-img { width: 162px; height: auto; object-fit: contain; margin: 0 auto; mix-blend-mode: multiply; }
 .guest {
   font: 600 34px/1.24 var(--serif);
   color: var(--crimson);
