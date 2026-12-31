@@ -326,16 +326,30 @@
     }
   }
 
-  // Lịch trình kèm huy hiệu icon SVG nổi bật
+  // Lịch trình đối xứng xen kẽ minh họa màu nước & số giờ thẳng hàng
   const fallbackIcons = ["camera-icon", "rings-mini", "champagne"];
-  wedding.schedule.forEach(({ time, label, note, icon }, idx) => {
+  wedding.schedule.forEach(({ time, label, note, image, icon }, idx) => {
     const item = element("li");
-    const badge = element("div", null, "sched-badge");
-    badge.append(svgUse(icon || fallbackIcons[idx % fallbackIcons.length], "icon"));
+    const artWrap = element("div", null, "sched-art");
+    if (image) {
+      const img = element("img");
+      img.loading = "lazy";
+      img.alt = "";
+      img.onerror = () => {
+        img.remove();
+        artWrap.append(svgUse(icon || fallbackIcons[idx % fallbackIcons.length], "icon"));
+      };
+      img.src = image;
+      artWrap.append(img);
+    } else {
+      artWrap.append(svgUse(icon || fallbackIcons[idx % fallbackIcons.length], "icon"));
+    }
+    const node = element("div", null, "sched-node");
+    node.setAttribute("aria-hidden", "true");
     const body = element("div", null, "sched-text");
-    body.append(element("strong", label));
+    body.append(element("time", time), element("strong", label));
     if (note) body.append(element("small", note));
-    item.append(element("time", time), badge, body);
+    item.append(artWrap, node, body);
     $("#schedule").append(item);
   });
 

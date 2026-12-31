@@ -39,9 +39,9 @@ window.WEDDING = {
     date: "2027-04-18", // YYYY-MM-DD
     lunarDate: "Nhằm ngày 12 tháng Ba năm Đinh Mùi",
     schedule: [
-      { time: "16:30", label: "Đón khách", note: "Gặp gỡ và chụp ảnh lưu niệm", icon: "camera-icon" },
-      { time: "17:00", label: "Lễ thành hôn", note: "Trao nhẫn và lời thề nguyện", icon: "rings-mini" },
-      { time: "18:00", label: "Khai tiệc", note: "Chung vui cùng hai gia đình", icon: "champagne" },
+      { time: "16:30", label: "Đón khách", note: "Gặp gỡ và chụp ảnh lưu niệm", image: "./assets/tl-don-khach.png", icon: "camera-icon" },
+      { time: "17:00", label: "Lễ thành hôn", note: "Trao nhẫn và lời thề nguyện", image: "./assets/tl-le-thanh-hon.png", icon: "rings-mini" },
+      { time: "18:00", label: "Khai tiệc", note: "Chung vui cùng hai gia đình", image: "./assets/tl-khai-tiec.png", icon: "champagne" },
     ],
     endTime: "21:00",
     // Hai địa điểm đám cưới: Nhà trai và Nhà gái (thay địa chỉ thật khi dùng).
@@ -135,6 +135,7 @@ window.WEDDING = {
     familyHeading: "Cô dâu & Chú rể",
     familyIntro: "Hai bên gia đình",
     dateHeading: "Ngày chung đôi",
+    scheduleHeading: "Lịch trình hôn lễ",
     calendarLabel: "Lễ cưới & Tiệc cưới",
     month: "Tháng",
     yearLabel: "Năm",

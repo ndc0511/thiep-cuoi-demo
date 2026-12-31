@@ -654,55 +654,90 @@ section > h2, footer h2, dialog h2 {
   animation: heartPulse 2.1s ease-in-out infinite;
 }
 
-/* Lịch trình có huy hiệu icon vàng – đỏ nhung */
-#schedule { list-style: none; padding: 0; margin: 30px 0 28px; position: relative; }
+/* Lịch trình đối xứng hai bên trục vàng với minh họa màu nước */
+.sched-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 34px auto 12px;
+  font: 600 26px/1.2 var(--serif);
+  color: var(--crimson);
+}
+.sched-heading::before, .sched-heading::after {
+  content: "";
+  width: 34px;
+  height: 1px;
+  background: var(--gold);
+}
+#schedule { list-style: none; padding: 8px 0; margin: 0 auto 30px; position: relative; max-width: 390px; }
 #schedule::before {
   content: "";
   position: absolute;
-  left: calc(30% + 24px);
-  top: 26px;
-  bottom: 26px;
+  left: 50%;
+  top: 24px;
+  bottom: 24px;
   width: 1px;
-  background: var(--gold);
-  opacity: 0.72;
+  background: linear-gradient(transparent, var(--gold) 12%, var(--gold) 88%, transparent);
+  transform: translateX(-50%);
 }
 #schedule li {
   display: grid;
-  grid-template-columns: 30% 48px 1fr;
+  grid-template-columns: 1fr 28px 1fr;
   align-items: center;
-  padding: 12px 0;
-  text-align: left;
+  padding: 14px 0;
   position: relative;
 }
-.reveal.in-view #schedule li { animation: luxuryUp 1.85s var(--ease-luxury) both; }
-.reveal.in-view #schedule li:nth-child(2) { animation-delay: .3s; }
-.reveal.in-view #schedule li:nth-child(3) { animation-delay: .58s; }
-.reveal.in-view #schedule li:nth-child(4) { animation-delay: .86s; }
-#schedule time {
-  text-align: right;
-  font: 600 18px/1.2 var(--serif);
-  color: var(--crimson);
-  padding-right: 12px;
-  font-variant-numeric: tabular-nums;
-}
-.sched-badge {
+.reveal.in-view #schedule li:nth-child(odd) { animation: luxuryLeft 2s var(--ease-luxury) both; }
+.reveal.in-view #schedule li:nth-child(even) { animation: luxuryRight 2s var(--ease-luxury) both; }
+.reveal.in-view #schedule li:nth-child(2) { animation-delay: .28s; }
+.reveal.in-view #schedule li:nth-child(3) { animation-delay: .56s; }
+.reveal.in-view #schedule li:nth-child(4) { animation-delay: .84s; }
+.sched-node {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
   position: relative;
   z-index: 1;
-  width: 40px;
-  height: 40px;
-  margin: auto;
-  border-radius: 50%;
+  width: 10px;
+  height: 10px;
+  transform: rotate(45deg);
+  background: var(--crimson);
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 0 0 5px var(--card);
+}
+.sched-art {
+  grid-row: 1;
   display: grid;
   place-items: center;
-  background: var(--ivory);
   color: var(--crimson);
-  border: 1.5px solid var(--gold);
-  box-shadow: 0 4px 12px #4a06131a;
 }
-.sched-badge .icon { width: 19px; height: 19px; }
-.sched-text { padding-left: 12px; }
-.sched-text strong { display: block; font-size: 15px; font-weight: 600; color: var(--crimson); line-height: 1.3; }
-.sched-text small { display: block; font-size: 13px; color: var(--bronze); line-height: 1.4; margin-top: 2px; }
+.sched-art img {
+  width: 102px;
+  height: 102px;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+}
+.sched-art .icon { width: 34px; height: 34px; }
+.sched-text { grid-row: 1; min-width: 0; }
+#schedule time {
+  display: block;
+  font: 600 22px/1.15 var(--serif);
+  color: var(--crimson);
+  font-variant-numeric: lining-nums tabular-nums;
+  letter-spacing: 0.03em;
+  margin-bottom: 3px;
+}
+.sched-text strong { display: block; font: 600 15px/1.3 var(--sans); color: var(--ink); }
+.sched-text small { display: block; font: italic 500 15px/1.35 var(--serif); color: var(--bronze); margin-top: 2px; text-wrap: balance; }
+#schedule li:nth-child(odd) .sched-art { grid-column: 1; justify-self: end; padding-right: 12px; }
+#schedule li:nth-child(odd) .sched-text { grid-column: 3; text-align: left; padding-left: 12px; }
+#schedule li:nth-child(even) .sched-text { grid-column: 1; text-align: right; padding-right: 12px; }
+#schedule li:nth-child(even) .sched-art { grid-column: 3; justify-self: start; padding-left: 12px; }
+@media (max-width: 365px) {
+  .sched-art img { width: 84px; height: 84px; }
+  #schedule time { font-size: 20px; }
+}
 .timer h3 { font: 600 26px/1.25 var(--serif); color: var(--crimson); }
 #countdown { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 14px; }
 #countdown div + div { border-left: 1px solid var(--line); }
