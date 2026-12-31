@@ -6,29 +6,29 @@ window.WEDDING = {
   RSVP_ENDPOINT: "", // Dán URL Web App Google Apps Script (/exec) để lưu Excel (Google Sheets) & đọc Sổ cưới công khai.
 
   groom: {
-    name: "Minh Quân",
-    fullName: "Nguyễn Minh Quân",
+    name: "Hạnh",
+    fullName: "Nguyễn Hạnh",
     role: "Chú rể",
     side: "Nhà trai",
     parents: ["Ông Nguyễn Văn Hải", "Bà Lê Thị Thanh"],
     photo: "./assets/chu-re.jpg",
     bank: {
       name: "Vietcombank",
-      holder: "NGUYEN MINH QUAN",
+      holder: "NGUYEN HANH",
       number: "000012345678",
       qr: "./assets/qr-trai.svg",
     },
   },
   bride: {
-    name: "Lan Anh",
-    fullName: "Trần Lan Anh",
+    name: "Trang",
+    fullName: "Trần Trang",
     role: "Cô dâu",
     side: "Nhà gái",
     parents: ["Ông Trần Quốc Hùng", "Bà Phạm Thu Hà"],
     photo: "./assets/co-dau.jpg",
     bank: {
       name: "Techcombank",
-      holder: "TRAN LAN ANH",
+      holder: "TRAN TRANG",
       number: "000087654321",
       qr: "./assets/qr-gai.svg",
     },
