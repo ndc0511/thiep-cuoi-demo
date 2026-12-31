@@ -290,7 +290,7 @@ img { display: block; width: 100%; object-fit: cover; }
 .emblem .icon { width: 56px; height: 56px; }
 .crest-img { width: 88px; height: 88px; object-fit: contain; margin: 0 auto; }
 .divider-crest { width: 58px; height: 58px; object-fit: contain; flex-shrink: 0; }
-.ribbon-img { width: min(268px, 78%); height: auto; object-fit: contain; margin: 0 auto; mix-blend-mode: multiply; }
+.ribbon-img { width: 58%; max-width: 248px; height: auto; object-fit: contain; margin: 0 auto; mix-blend-mode: multiply; }
 .guest {
   font: 600 34px/1.24 var(--serif);
   color: var(--crimson);
@@ -484,12 +484,15 @@ section > h2, footer h2, dialog h2 {
   position: relative;
   z-index: 4;
   color: var(--bronze);
-  margin-bottom: -30px;
+  margin-bottom: -44px;
   animation: gentleFloat 5.5s ease-in-out infinite;
 }
 .ribbon-wrap {
   position: relative;
-  padding: 20px 18px 48px;
+  aspect-ratio: 432 / 320;
+  padding: 28px 26px 40px;
+  display: flex;
+  align-items: center;
 }
 .ribbon-svg {
   position: absolute;
@@ -500,7 +503,6 @@ section > h2, footer h2, dialog h2 {
   overflow: visible;
 }
 .ribbon-back { z-index: 0; }
-.ribbon-front { z-index: 3; }
 @keyframes ribbonDraw {
   from { opacity: 0; transform: scale(0.96); }
   to { opacity: 1; transform: scale(1); }
