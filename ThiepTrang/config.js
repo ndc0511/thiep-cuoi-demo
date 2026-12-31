@@ -7,28 +7,28 @@ window.WEDDING = {
 
   groom: {
     name: "Hạnh",
-    fullName: "Nguyễn Hạnh",
+    fullName: "Phạm Hạnh",
     role: "Chú rể",
     side: "Nhà trai",
     parents: ["Ông Nguyễn Văn Hải", "Bà Lê Thị Thanh"],
     photo: "./assets/chu-re.jpg",
     bank: {
       name: "Vietcombank",
-      holder: "NGUYEN HANH",
+      holder: "PHAM HANH",
       number: "000012345678",
       qr: "./assets/qr-trai.svg",
     },
   },
   bride: {
     name: "Trang",
-    fullName: "Trần Trang",
+    fullName: "Lê Thị Trang",
     role: "Cô dâu",
     side: "Nhà gái",
     parents: ["Ông Trần Quốc Hùng", "Bà Phạm Thu Hà"],
     photo: "./assets/co-dau.jpg",
     bank: {
       name: "Techcombank",
-      holder: "TRAN TRANG",
+      holder: "LE THI TRANG",
       number: "000087654321",
       qr: "./assets/qr-gai.svg",
     },
