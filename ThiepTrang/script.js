@@ -295,7 +295,6 @@
     }, reduceMotion.matches ? 0 : 460);
   }
   $("#envelope").addEventListener("click", openInvitation);
-  $("#open").addEventListener("click", openInvitation);
 
   // Bộ số ngày lớn + lịch tháng với dấu trái tim đỏ nhung
   $("#split-month").textContent = text.month + " " + pad(month);

@@ -1,6 +1,6 @@
 // Đổi nội dung thiệp tại đây, lưu tệp dưới dạng UTF-8 và tải lại trang.
 // Mẫu 2: Đỏ Nhung - Vàng Kim Cổ Điển (tham khảo phong cách EWedding #15).
-// Các địa chỉ mẫu thứ hai, số tài khoản và mã QR bên dưới chỉ dùng để minh họa.
+// Số tài khoản và mã QR bên dưới hiện là dữ liệu mẫu để xem trước.
 window.WEDDING = {
   DOMAIN: "https://thay-ten-mien.example/", // Đồng thời thay hai thẻ og: trong index.html.
   RSVP_ENDPOINT: "", // Dán URL Web App Google Apps Script (/exec) để lưu Excel (Google Sheets) & đọc Sổ cưới công khai.
@@ -10,7 +10,7 @@ window.WEDDING = {
     fullName: "Phạm Hạnh",
     role: "Chú rể",
     side: "Nhà trai",
-    parents: ["Ông Nguyễn Văn Hải", "Bà Lê Thị Thanh"],
+    parents: ["Ông Phạm Văn Kiều", "Bà Hà Thị Liên"],
     photo: "./assets/chu-re.jpg",
     bank: {
       name: "Vietcombank",
@@ -24,7 +24,7 @@ window.WEDDING = {
     fullName: "Lê Thị Trang",
     role: "Cô dâu",
     side: "Nhà gái",
-    parents: ["Ông Trần Quốc Hùng", "Bà Phạm Thu Hà"],
+    parents: ["Ông Lê Văn Quân", "Bà Lê Thị Nụ"],
     photo: "./assets/co-dau.jpg",
     bank: {
       name: "Techcombank",
@@ -36,36 +36,29 @@ window.WEDDING = {
 
   // Giờ Việt Nam, sắp xếp theo thời gian. Mốc đầu dùng để đếm ngược.
   event: {
-    date: "2027-04-18", // YYYY-MM-DD
-    lunarDate: "Nhằm ngày 12 tháng Ba năm Đinh Mùi",
+    date: "2027-01-17", // YYYY-MM-DD (Chủ nhật)
+    lunarDate: "Tức ngày 10 tháng 12 năm Bính Ngọ",
     schedule: [
-      { time: "16:30", label: "Đón khách", note: "Gặp gỡ và chụp ảnh lưu niệm", image: "./assets/tl-don-khach.png", icon: "camera-icon" },
-      { time: "17:00", label: "Lễ thành hôn", note: "Trao nhẫn và lời thề nguyện", image: "./assets/tl-le-thanh-hon.png", icon: "rings-mini" },
-      { time: "18:00", label: "Khai tiệc", note: "Chung vui cùng hai gia đình", image: "./assets/tl-khai-tiec.png", icon: "champagne" },
+      { time: "16:00", label: "Đón khách", note: "Gặp gỡ và chụp ảnh lưu niệm", image: "./assets/tl-don-khach.png", icon: "camera-icon" },
+      { time: "16:30", label: "Lễ thành hôn", note: "Trao nhẫn và lời thề nguyện", image: "./assets/tl-le-thanh-hon.png", icon: "rings-mini" },
+      { time: "17:00", label: "Khai tiệc", note: "Bữa cơm thân mật cùng gia đình", image: "./assets/tl-khai-tiec.png", icon: "champagne" },
     ],
-    endTime: "21:00",
-    // Hai địa điểm đám cưới: Nhà trai và Nhà gái (thay địa chỉ thật khi dùng).
+    endTime: "20:00",
+    // Địa điểm tiệc cưới theo bìa thiệp (có thể thêm mục thứ 2 nếu Nhà gái có địa chỉ riêng).
     venues: [
       {
-        side: "Nhà trai",
-        venue: "Dalat Palace Heritage Hotel",
-        room: "Sân vườn bên hồ",
-        address: "02 Trần Phú, Đà Lạt, Lâm Đồng",
-        maps: "https://www.google.com/maps/search/?api=1&query=Dalat+Palace+Heritage+Hotel%2C+02+Tran+Phu%2C+Da+Lat",
-      },
-      {
-        side: "Nhà gái",
-        venue: "Ana Mandara Villas Dalat",
-        room: "Khu vườn thông",
-        address: "Đường Lê Lai, Phường 5, Đà Lạt, Lâm Đồng",
-        maps: "https://www.google.com/maps/search/?api=1&query=Ana+Mandara+Villas+Dalat+Resort",
+        side: "Lễ thành hôn",
+        venue: "Nhà Văn Hóa",
+        room: "Thôn Cao 1",
+        address: "Xã Chấn Thịnh, Tỉnh Lào Cai",
+        maps: "https://www.google.com/maps/search/?api=1&query=Nha+Van+Hoa+Thon+Cao+1+Xa+Chan+Thinh+Tinh+Lao+Cai",
       },
     ],
     // Khóa tương thích ngược nếu cần dùng 1 địa điểm.
-    venue: "Dalat Palace Heritage Hotel",
-    room: "Sân vườn bên hồ",
-    address: "02 Trần Phú, Đà Lạt, Lâm Đồng",
-    maps: "https://www.google.com/maps/search/?api=1&query=Dalat+Palace+Heritage+Hotel%2C+02+Tran+Phu%2C+Da+Lat",
+    venue: "Nhà Văn Hóa",
+    room: "Thôn Cao 1",
+    address: "Xã Chấn Thịnh, Tỉnh Lào Cai",
+    maps: "https://www.google.com/maps/search/?api=1&query=Nha+Van+Hoa+Thon+Cao+1+Xa+Chan+Thinh+Tinh+Lao+Cai",
   },
 
   // Để trống envelope để dùng phong bì đỏ nhung & sáp vàng SVG đồng bộ màu sắc.
@@ -130,8 +123,8 @@ window.WEDDING = {
     retryMusic: "Chạm để phát nhạc",
     saveDate: "Save the Date",
     motto: "Trăm năm tình viên mãn",
-    invitation: "Đến dự lễ thành hôn và chung vui cùng hai gia đình trong bữa tiệc thân mật của chúng mình.",
-    welcome: "Sự hiện diện của bạn là niềm hạnh phúc lớn lao của hai gia đình!",
+    invitation: "Tới dự bữa cơm thân mật mừng lễ thành hôn cùng gia đình chúng tôi.",
+    welcome: "Sự hiện diện của Quý khách là niềm vinh hạnh cho gia đình chúng tôi!",
     familyHeading: "Cô dâu & Chú rể",
     familyIntro: "Hai bên gia đình",
     dateHeading: "Ngày chung đôi",
@@ -146,7 +139,7 @@ window.WEDDING = {
     started: "Ngày vui đã đến!",
     finished: "Cảm ơn bạn đã cùng chúng mình lưu giữ ngày đáng nhớ này.",
     venueLabel: "Địa điểm tổ chức",
-    venueHeading: "Hai bên gia đình",
+    venueHeading: "Rất hân hạnh được đón tiếp",
     directions: "Chỉ đường Google Maps",
     photos: "Our Album",
     galleryHeading: "Khoảnh khắc của chúng mình",
@@ -155,7 +148,7 @@ window.WEDDING = {
     close: "Đóng",
     rsvp: "Hồi âm",
     confirm: "Xác nhận tham dự",
-    deadline: "Mong bạn hồi âm trước ngày 05/04/2027 để chúng mình đón tiếp thật chu đáo.",
+    deadline: "Mong bạn hồi âm trước ngày 10/01/2027 để chúng mình đón tiếp thật chu đáo.",
     name: "Dấu ấn của bạn",
     nameHint: "Để lại tên hoặc dấu ấn để chúng ta nhận ra nhau nhé...",
     side: "Bạn là người thương của Chú rể hay Cô dâu?",

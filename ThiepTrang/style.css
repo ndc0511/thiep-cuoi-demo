@@ -110,12 +110,12 @@ img { display: block; width: 100%; object-fit: cover; }
   100% { transform: translateX(260%) skewX(-22deg); opacity: 0; }
 }
 @keyframes polaroidLeft {
-  from { opacity: 0; transform: rotate(-14deg) translate3d(-42px, 44px, 0); }
-  to { opacity: 1; transform: rotate(-4deg) translateX(2px); }
+  from { opacity: 0; transform: rotate(-10deg) translate3d(-34px, 34px, 0); }
+  to { opacity: 1; transform: rotate(-3.5deg) translate(4px, 2px); }
 }
 @keyframes polaroidRight {
-  from { opacity: 0; transform: rotate(13deg) translate3d(42px, 64px, 0); }
-  to { opacity: 1; transform: rotate(3.5deg) translate(-2px, 26px); }
+  from { opacity: 0; transform: rotate(9deg) translate3d(34px, 46px, 0); }
+  to { opacity: 1; transform: rotate(3deg) translate(-4px, 12px); }
 }
 @keyframes zoomSoft {
   from { opacity: 0; transform: scale(0.86); }
@@ -153,7 +153,7 @@ img { display: block; width: 100%; object-fit: cover; }
   border-color: var(--gold-soft);
   box-shadow: 0 6px 18px #26030a38;
 }
-#open::after, #maps::after {
+#maps::after {
   content: "";
   position: absolute;
   inset: 0 auto 0 0;
@@ -322,7 +322,6 @@ img { display: block; width: 100%; object-fit: cover; }
 .welcome .masthead .date-line::after { animation: ruleExpand 1.6s .85s var(--ease-luxury) both; }
 .welcome .addressed > p:first-child { animation: luxuryUp 1.8s .82s var(--ease-luxury) both; }
 .welcome .addressed .guest { animation: luxuryUp 1.9s .98s var(--ease-luxury) both; }
-.welcome #open { animation: luxuryUp 1.8s 1.15s var(--ease-luxury) both; }
 
 .frame {
   position: absolute;
@@ -353,7 +352,7 @@ img { display: block; width: 100%; object-fit: cover; }
 .welcome .names { color: var(--ivory); }
 .welcome .date-line { color: var(--gold-soft); margin-top: 10px; }
 .addressed > p:first-child { font: italic 500 22px/1.4 var(--serif); color: var(--gold-soft); }
-.welcome .guest { color: var(--ivory); margin: 4px 0 clamp(18px, 3vh, 28px); }
+.welcome .guest { color: var(--ivory); margin: 4px 0 0; }
 
 .envelope {
   position: relative;
@@ -389,8 +388,6 @@ img { display: block; width: 100%; object-fit: cover; }
 .opening .envelope { transform: translateY(-10px) scale(1.04); }
 .opening .seal { animation: none; transform: translateY(-12%) scale(1.1); opacity: 0; }
 .opening .flap { transform: perspective(760px) rotateX(100deg); }
-
-#open { min-width: 212px; min-height: 50px; }
 
 @media (max-height: 760px) {
   .welcome { gap: 12px; padding-top: 32px; padding-bottom: 44px; }
@@ -490,7 +487,7 @@ section > h2, footer h2, dialog h2 {
 .ribbon-wrap {
   position: relative;
   aspect-ratio: 432 / 320;
-  padding: 28px 26px 40px;
+  padding: 28px 32px 36px;
   display: flex;
   align-items: center;
 }
@@ -511,24 +508,25 @@ section > h2, footer h2, dialog h2 {
 .polaroid-pair {
   display: flex;
   justify-content: center;
-  align-items: flex-start;
-  padding: 6px 2px 14px;
+  align-items: center;
+  width: 100%;
+  padding: 0;
   position: relative;
   z-index: 2;
 }
 .polaroid {
-  width: 50%;
+  width: 48%;
   background: var(--card);
-  padding: 8px 8px 14px;
+  padding: 7px 7px 12px;
   border: 1px solid #b4925740;
   box-shadow: 0 10px 24px #3c181d1f;
   transition: transform .35s ease;
 }
-.polaroid:first-child { position: relative; z-index: 1; transform: rotate(-4deg) translateX(2px); }
-.polaroid:last-child { transform: rotate(3.5deg) translate(-2px, 26px); }
+.polaroid:first-child { position: relative; z-index: 1; transform: rotate(-3.5deg) translate(4px, 2px); }
+.polaroid:last-child { transform: rotate(3deg) translate(-4px, 12px); }
 @media (hover: hover) {
-  .polaroid:first-child:hover { transform: rotate(-1deg) translateX(2px) translateY(-2px); z-index: 3; }
-  .polaroid:last-child:hover { transform: rotate(1deg) translate(-2px, 22px); z-index: 3; }
+  .polaroid:first-child:hover { transform: rotate(-1deg) translate(4px, 0); z-index: 3; }
+  .polaroid:last-child:hover { transform: rotate(1deg) translate(-4px, 9px); z-index: 3; }
 }
 .polaroid img { aspect-ratio: 1; }
 .polaroid figcaption {
