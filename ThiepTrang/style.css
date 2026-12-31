@@ -288,6 +288,9 @@ img { display: block; width: 100%; object-fit: cover; }
 }
 .emblem { color: var(--gold); }
 .emblem .icon { width: 56px; height: 56px; }
+.crest-img { width: 88px; height: 88px; object-fit: contain; margin: 0 auto; }
+.divider-crest { width: 58px; height: 58px; object-fit: contain; flex-shrink: 0; }
+.crane-img { width: 158px; height: auto; object-fit: contain; margin: 0 auto; mix-blend-mode: multiply; }
 .guest {
   font: 600 34px/1.24 var(--serif);
   color: var(--crimson);
@@ -391,7 +394,7 @@ img { display: block; width: 100%; object-fit: cover; }
 
 @media (max-height: 760px) {
   .welcome { gap: 12px; padding-top: 32px; padding-bottom: 44px; }
-  .welcome .emblem .icon { width: 46px; height: 46px; }
+  .welcome .emblem .crest-img { width: 72px; height: 72px; }
   .envelope { max-width: min(390px, 48vh); }
 }
 
@@ -471,8 +474,7 @@ section > h2, footer h2, dialog h2 {
   opacity: 0.34;
   pointer-events: none;
 }
-.crane-mark { color: var(--bronze); margin-bottom: 16px; animation: gentleFloat 5s ease-in-out infinite; }
-.crane-mark .icon { width: 104px; height: 42px; opacity: 0.85; }
+.crane-mark { color: var(--bronze); margin-bottom: 12px; animation: gentleFloat 5s ease-in-out infinite; }
 .polaroid-pair {
   display: flex;
   justify-content: center;
@@ -520,8 +522,8 @@ section > h2, footer h2, dialog h2 {
 
 /* Lời mời */
 .letter { padding: 48px 30px 56px; position: relative; }
-.letter .emblem { margin-bottom: 14px; color: var(--crimson); }
-.letter .emblem .icon { width: 52px; height: 52px; }
+.letter .emblem { margin-bottom: 12px; color: var(--crimson); }
+.letter .emblem .crest-img { width: 84px; height: 84px; }
 .letter > p:first-of-type { font: italic 500 21px/1.4 var(--serif); color: var(--bronze); }
 .letter h2 { margin: 6px 0 20px; }
 .letter p { text-wrap: pretty; }
@@ -755,7 +757,6 @@ section > h2, footer h2, dialog h2 {
   opacity: 0.78;
 }
 .velvet-divider span { flex: 1; height: 1px; background: var(--gold-soft); opacity: 0.55; }
-.velvet-divider .icon { width: 38px; height: 38px; }
 
 .gallery { padding: 38px 18px 56px; }
 .gallery h2 { font: 600 40px/1.2 var(--script); margin: 6px auto 28px; max-width: 340px; }
