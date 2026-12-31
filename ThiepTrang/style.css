@@ -914,7 +914,6 @@ input::placeholder, textarea::placeholder { color: var(--bronze); opacity: 0.9; 
 .error { color: #9c1f2e; }
 .wish-actions { display: grid; gap: 10px; margin-top: 4px; }
 .wish-actions .button { width: 100%; }
-.public-note { text-align: center; font-size: 13px; color: var(--bronze); margin-top: 2px; }
 
 /* Sổ cưới công khai */
 .guestbook {

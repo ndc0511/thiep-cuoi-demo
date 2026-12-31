@@ -168,7 +168,6 @@ window.WEDDING = {
     wishHint: "Gửi đôi lời yêu thương đến cô dâu và chú rể...",
     submitPrivate: "Gửi lời chúc riêng",
     submitPublic: "Ghi lời chúc vào sổ cưới",
-    publicNote: "Lời chúc trong sổ cưới sẽ được hiển thị công khai.",
     sending: "Đang gửi…",
     sentPrivate: "Đã gửi lời chúc riêng thành công và lưu vào bảng Excel. Cảm ơn bạn!",
     sentPublic: "Đã ghi lời chúc vào sổ cưới công khai và lưu vào bảng Excel. Cảm ơn bạn!",
@@ -177,7 +176,7 @@ window.WEDDING = {
     failed: "Chưa nhận được xác nhận từ máy chủ. Vui lòng kiểm tra kết nối hoặc liên hệ cô dâu, chú rể.",
     invalidName: "Vui lòng nhập tên hoặc dấu ấn của bạn.",
     invalidPublicWish: "Vui lòng viết lời chúc trước khi ghi vào sổ cưới.",
-    guestbookTitle: "Sổ cưới lời chúc",
+    guestbookTitle: "Những lời chúc từ trái tim",
     guestbookEmpty: "Hãy là người đầu tiên gửi lời chúc vào sổ cưới nhé!",
     gift: "Hộp mừng cưới",
     giftNote: "Thông tin mẫu để xem trước. Vui lòng không chuyển tiền.", // Thay khi dùng STK và QR thật.
