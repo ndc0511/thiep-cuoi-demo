@@ -290,7 +290,7 @@ img { display: block; width: 100%; object-fit: cover; }
 .emblem .icon { width: 56px; height: 56px; }
 .crest-img { width: 88px; height: 88px; object-fit: contain; margin: 0 auto; }
 .divider-crest { width: 58px; height: 58px; object-fit: contain; flex-shrink: 0; }
-.crane-img { width: 158px; height: auto; object-fit: contain; margin: 0 auto; mix-blend-mode: multiply; }
+.ribbon-img { width: min(268px, 78%); height: auto; object-fit: contain; margin: 0 auto; mix-blend-mode: multiply; }
 .guest {
   font: 600 34px/1.24 var(--serif);
   color: var(--crimson);
@@ -474,7 +474,7 @@ section > h2, footer h2, dialog h2 {
   opacity: 0.34;
   pointer-events: none;
 }
-.crane-mark { color: var(--bronze); margin-bottom: 12px; animation: gentleFloat 5s ease-in-out infinite; }
+.crane-mark { color: var(--bronze); margin-bottom: 10px; animation: gentleFloat 5.5s ease-in-out infinite; }
 .polaroid-pair {
   display: flex;
   justify-content: center;
