@@ -11,9 +11,9 @@
   <title></title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./assets/fonts/fonts.css">
-  <link rel="stylesheet" href="./style.css?v=20261231m">
-  <script src="./config.js?v=20261231m" defer></script>
-  <script src="./script.js?v=20261231m" defer></script>
+  <link rel="stylesheet" href="./style.css?v=20261231n">
+  <script src="./config.js?v=20261231n" defer></script>
+  <script src="./script.js?v=20261231n" defer></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -228,8 +228,82 @@
       </section>
 
       <section class="bridge reveal" aria-hidden="false">
-        <div class="crane-mark" aria-hidden="true"><img src="./assets/no-do.png?v=20261231k" alt="" class="ribbon-img"></div>
-        <div id="polaroids" class="polaroid-pair"></div>
+        <div class="polaroid-stage">
+          <div class="crane-mark" aria-hidden="true"><img src="./assets/no-do.png?v=20261231k" alt="" class="ribbon-img"></div>
+          <div class="ribbon-wrap">
+            <!-- Dải ruy-băng lụa đỏ nhung luồn phía sau cặp ảnh -->
+            <svg class="ribbon-svg ribbon-back" viewBox="0 0 432 330" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="satRibbonL" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#4e0715"/>
+                  <stop offset="0.38" stop-color="#8b1b30"/>
+                  <stop offset="0.7" stop-color="#600b1a"/>
+                  <stop offset="1" stop-color="#3c050f"/>
+                </linearGradient>
+                <linearGradient id="satRibbonR" x1="1" y1="0" x2="0" y2="1">
+                  <stop stop-color="#4e0715"/>
+                  <stop offset="0.4" stop-color="#8b1b30"/>
+                  <stop offset="0.72" stop-color="#5d0a19"/>
+                  <stop offset="1" stop-color="#3b050e"/>
+                </linearGradient>
+                <linearGradient id="satTail" x1="0" y1="0" x2="1" y2="0">
+                  <stop stop-color="#5a0918"/>
+                  <stop offset="0.5" stop-color="#962238"/>
+                  <stop offset="1" stop-color="#4f0714"/>
+                </linearGradient>
+              </defs>
+              <!-- Dải trái luồn vòng ngoài bên trái rồi ôm dưới khung ảnh -->
+              <path d="M126 14C62 24 14 70 16 140c2 66 26 118 82 140 42 16 86 6 122-24" fill="none" stroke="#2d030a" stroke-width="18" stroke-linecap="round" opacity="0.16"/>
+              <path d="M126 12C62 22 14 68 16 138c2 66 26 118 82 140 42 16 86 6 122-24" fill="none" stroke="url(#satRibbonL)" stroke-width="15" stroke-linecap="round"/>
+              <path d="M126 12C62 22 14 68 16 138c2 66 26 118 82 140 42 16 86 6 122-24" fill="none" stroke="#e48a9b" stroke-width="3.2" stroke-linecap="round" opacity="0.3"/>
+              <path d="M126 12C62 22 14 68 16 138c2 66 26 118 82 140 42 16 86 6 122-24" fill="none" stroke="#d8bc83" stroke-width="11" stroke-dasharray="2.6 2.2" opacity="0.45"/>
+              <path d="M126 12C62 22 14 68 16 138c2 66 26 118 82 140 42 16 86 6 122-24" fill="none" stroke="url(#satRibbonL)" stroke-width="8.5" stroke-linecap="round"/>
+              <path d="M126 12C62 22 14 68 16 138c2 66 26 118 82 140 42 16 86 6 122-24" fill="none" stroke="#e58f9f" stroke-width="2.2" stroke-linecap="round" opacity="0.28"/>
+
+              <!-- Dải phải luồn vòng ngoài bên phải rồi ôm dưới khung ảnh -->
+              <path d="M306 14C370 24 418 76 416 148c-2 68-28 124-88 144-42 14-88 6-124-22" fill="none" stroke="#2d030a" stroke-width="18" stroke-linecap="round" opacity="0.16"/>
+              <path d="M306 12C370 22 418 74 416 146c-2 68-28 124-88 144-42 14-88 6-124-22" fill="none" stroke="url(#satRibbonR)" stroke-width="15" stroke-linecap="round"/>
+              <path d="M306 12C370 22 418 74 416 146c-2 68-28 124-88 144-42 14-88 6-124-22" fill="none" stroke="#d8bc83" stroke-width="11" stroke-dasharray="2.6 2.2" opacity="0.45"/>
+              <path d="M306 12C370 22 418 74 416 146c-2 68-28 124-88 144-42 14-88 6-124-22" fill="none" stroke="url(#satRibbonR)" stroke-width="8.5" stroke-linecap="round"/>
+              <path d="M306 12C370 22 418 74 416 146c-2 68-28 124-88 144-42 14-88 6-124-22" fill="none" stroke="#e58f9f" stroke-width="2.2" stroke-linecap="round" opacity="0.28"/>
+
+              <!-- Đuôi lụa vắt chéo thả nhẹ dưới đáy cặp ảnh -->
+              <path d="M124 274C104 294 74 306 42 308l14 7-9 10c34-1 68-14 91-36Z" fill="url(#satTail)" stroke="#d8bc83" stroke-width="0.8"/>
+              <path d="M306 286C328 302 358 310 390 308l-11 8 10 9c-34 2-68-8-93-26Z" fill="url(#satTail)" stroke="#d8bc83" stroke-width="0.8"/>
+            </svg>
+
+            <div id="polaroids" class="polaroid-pair"></div>
+
+            <!-- Khúc ruy-băng vắt qua góc khung ảnh để tạo hiệu ứng luồn trước / sau 3D -->
+            <svg class="ribbon-svg ribbon-front" viewBox="0 0 432 330" aria-hidden="true" focusable="false">
+              <defs>
+                <linearGradient id="satOverL" x1="0" y1="0" x2="1" y2="1">
+                  <stop stop-color="#600b1a"/>
+                  <stop offset="0.5" stop-color="#9e253b"/>
+                  <stop offset="1" stop-color="#480612"/>
+                </linearGradient>
+                <linearGradient id="satOverR" x1="1" y1="0" x2="0" y2="1">
+                  <stop stop-color="#600b1a"/>
+                  <stop offset="0.5" stop-color="#9e253b"/>
+                  <stop offset="1" stop-color="#480612"/>
+                </linearGradient>
+              </defs>
+              <!-- Nếp ruy-băng vắt qua góc trên-trái khung ảnh trái -->
+              <path d="M15 80c12 10 24 22 33 34" fill="none" stroke="#220208" stroke-width="15" stroke-linecap="butt" opacity="0.22" transform="translate(1 3)"/>
+              <path d="M15 79c12 10 24 22 33 34" fill="none" stroke="url(#satOverL)" stroke-width="13" stroke-linecap="butt"/>
+              <path d="M15 79c12 10 24 22 33 34" fill="none" stroke="#d8bc83" stroke-width="9.5" stroke-dasharray="2.4 2" opacity="0.55"/>
+              <path d="M15 79c12 10 24 22 33 34" fill="none" stroke="url(#satOverL)" stroke-width="7.2" stroke-linecap="butt"/>
+              <path d="M15 79c12 10 24 22 33 34" fill="none" stroke="#e99aa8" stroke-width="1.9" opacity="0.34"/>
+
+              <!-- Nếp ruy-băng vắt qua góc dưới-phải khung ảnh phải -->
+              <path d="M417 194c-9 14-18 26-29 37" fill="none" stroke="#220208" stroke-width="15" stroke-linecap="butt" opacity="0.22" transform="translate(-1 3)"/>
+              <path d="M417 193c-9 14-18 26-29 37" fill="none" stroke="url(#satOverR)" stroke-width="13" stroke-linecap="butt"/>
+              <path d="M417 193c-9 14-18 26-29 37" fill="none" stroke="#d8bc83" stroke-width="9.5" stroke-dasharray="2.4 2" opacity="0.55"/>
+              <path d="M417 193c-9 14-18 26-29 37" fill="none" stroke="url(#satOverR)" stroke-width="7.2" stroke-linecap="butt"/>
+              <path d="M417 193c-9 14-18 26-29 37" fill="none" stroke="#e99aa8" stroke-width="1.9" opacity="0.34"/>
+            </svg>
+          </div>
+        </div>
         <p class="motto" data-text="motto"></p>
       </section>
 

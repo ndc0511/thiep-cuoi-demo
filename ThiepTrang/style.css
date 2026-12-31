@@ -457,9 +457,9 @@ section > h2, footer h2, dialog h2 {
 .hero .date-line { color: var(--gold-soft); animation: luxuryUp 1.9s .84s var(--ease-luxury) both; }
 .hero .date-line::before, .hero .date-line::after { animation: ruleExpand 1.6s .98s var(--ease-luxury) both; }
 
-/* Cầu nối Polaroid nghiêng chồng nhẹ & chim hạc */
+/* Cầu nối Nơ lụa & dải ruy-băng luồn quanh cặp Polaroid */
 .bridge {
-  padding: 40px 24px 16px;
+  padding: 36px 14px 20px;
   background: var(--texture), var(--ivory);
   position: relative;
 }
@@ -471,20 +471,51 @@ section > h2, footer h2, dialog h2 {
   width: 170px;
   height: 220px;
   background: var(--branch) center/contain no-repeat;
-  opacity: 0.34;
+  opacity: 0.3;
   pointer-events: none;
 }
-.crane-mark { color: var(--bronze); margin-bottom: 10px; animation: gentleFloat 5.5s ease-in-out infinite; }
+.polaroid-stage {
+  position: relative;
+  max-width: 432px;
+  margin: 0 auto;
+  z-index: 1;
+}
+.crane-mark {
+  position: relative;
+  z-index: 4;
+  color: var(--bronze);
+  margin-bottom: -30px;
+  animation: gentleFloat 5.5s ease-in-out infinite;
+}
+.ribbon-wrap {
+  position: relative;
+  padding: 20px 18px 48px;
+}
+.ribbon-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+.ribbon-back { z-index: 0; }
+.ribbon-front { z-index: 3; }
+@keyframes ribbonDraw {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+.reveal.in-view .ribbon-svg { animation: ribbonDraw 2s .18s var(--ease-luxury) both; }
 .polaroid-pair {
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  padding: 8px 2px 34px;
+  padding: 6px 2px 14px;
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 .polaroid {
-  width: 51%;
+  width: 50%;
   background: var(--card);
   padding: 8px 8px 14px;
   border: 1px solid #b4925740;
