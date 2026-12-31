@@ -11,9 +11,9 @@
   <title></title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./assets/fonts/fonts.css">
-  <link rel="stylesheet" href="./style.css?v=20261231t">
-  <script src="./config.js?v=20261231t" defer></script>
-  <script src="./script.js?v=20261231t" defer></script>
+  <link rel="stylesheet" href="./style.css?v=20261231u">
+  <script src="./config.js?v=20261231u" defer></script>
+  <script src="./script.js?v=20261231u" defer></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
@@ -228,74 +228,45 @@
         <div class="polaroid-stage">
           <div class="crane-mark" aria-hidden="true"><img src="./assets/no-do.png?v=20261231k" alt="" class="ribbon-img"></div>
           <div class="ribbon-wrap">
-            <!-- Khung ruy-băng lụa đỏ nhung dáng chữ nhật lượn sóng mềm, xoắn nhẹ 4 góc -->
-            <svg class="ribbon-svg ribbon-back" viewBox="0 0 432 320" aria-hidden="true" focusable="false">
+            <div id="polaroids" class="polaroid-pair"></div>
+
+            <!-- Hai dải ruy-băng lụa đỏ nhung buông mềm từ dưới nơ, uốn 2 vòng xoắn nhẹ quanh 2 góc ảnh -->
+            <svg class="ribbon-svg ribbon-front" viewBox="0 0 432 276" aria-hidden="true" focusable="false">
               <defs>
-                <linearGradient id="satFrame" x1="0" y1="0" x2="1" y2="1">
+                <linearGradient id="satTail" x1="0" y1="0" x2="0.2" y2="1">
                   <stop stop-color="#4e0715"/>
-                  <stop offset="0.3" stop-color="#8b1b30"/>
-                  <stop offset="0.55" stop-color="#5d0a19"/>
-                  <stop offset="0.82" stop-color="#911f34"/>
-                  <stop offset="1" stop-color="#450512"/>
+                  <stop offset="0.32" stop-color="#8b1b30"/>
+                  <stop offset="0.62" stop-color="#610b1b"/>
+                  <stop offset="1" stop-color="#7d172b"/>
                 </linearGradient>
-                <path id="wavyRectPath" d="
-                  M216 14
-                  C184 9 152 21 120 15
-                  C88 9 54 20 28 14
-                  C16 12 10 18 14 28
-                  C21 48 11 72 17 96
-                  C22 120 10 148 17 174
-                  C22 198 11 224 16 250
-                  C20 268 12 284 18 294
-                  C24 304 38 300 58 304
-                  C88 310 118 298 150 304
-                  C182 310 214 298 246 304
-                  C278 310 310 298 342 304
-                  C368 309 392 301 406 297
-                  C418 293 422 280 417 266
-                  C411 246 422 220 416 194
-                  C411 170 422 144 416 118
-                  C411 94 422 68 416 44
-                  C412 26 420 16 408 13
-                  C390 9 364 20 332 14
-                  C300 8 266 20 216 14 Z"/>
-                <g id="cornerCurl">
-                  <path d="M0 0 C-9 -12 4 -22 10 -10 C13 -4 6 4 0 0" fill="none"/>
-                </g>
+                <path id="ribbonTailLeft" d="M130.0 14.0 C124.0 19.3 118.3 25.0 112.0 30.0 C105.6 35.0 98.4 39.3 92.0 44.0 C85.8 48.6 74.1 53.9 74.0 58.0 C73.9 61.0 80.4 66.6 83.0 66.0 C86.4 65.2 91.7 52.3 91.0 46.0 C90.3 39.7 84.2 29.3 79.0 28.0 C73.8 26.7 64.8 32.5 60.0 38.0 C54.1 44.7 52.3 57.8 49.0 68.0 C45.6 78.4 38.2 92.9 40.0 100.0 C41.1 104.4 47.0 109.6 49.0 109.0 C51.1 108.4 53.8 98.2 52.0 95.0 C50.2 91.8 41.5 88.3 38.0 90.0 C33.4 92.2 32.1 105.1 30.0 114.0 C27.5 124.5 25.4 137.9 25.0 149.0 C24.6 159.1 24.2 170.9 27.0 178.0 C29.0 182.9 33.0 188.6 36.0 189.0 C38.3 189.3 40.7 185.7 43.0 184.0"/>
+                <path id="ribbonTailRight" d="M302.0 14.0 C308.0 20.0 314.4 25.9 320.0 32.0 C325.4 37.9 330.2 44.2 335.0 50.0 C339.5 55.5 348.5 61.9 348.0 66.0 C347.7 69.0 341.2 73.8 339.0 73.0 C335.9 71.9 332.6 58.2 334.0 52.0 C335.4 45.9 342.0 36.7 347.0 36.0 C352.0 35.3 359.8 42.1 364.0 48.0 C369.2 55.2 370.3 67.9 373.0 78.0 C375.7 88.2 382.3 102.4 380.0 109.0 C378.5 113.2 371.9 117.8 370.0 117.0 C368.0 116.1 366.8 105.2 369.0 102.0 C371.2 98.9 379.4 96.2 383.0 98.0 C387.7 100.3 389.5 111.9 392.0 120.0 C395.0 129.6 398.1 141.7 399.0 152.0 C399.8 161.3 400.3 172.2 398.0 179.0 C396.3 183.8 393.0 189.4 390.0 190.0 C387.5 190.5 384.7 186.7 382.0 185.0"/>
               </defs>
 
-              <!-- Bóng đổ mềm dưới khung ruy-băng -->
-              <g transform="translate(0 3)" opacity="0.14">
-                <use href="#wavyRectPath" fill="none" stroke="#260208" stroke-width="11" stroke-linejoin="round"/>
+              <!-- Bóng đổ mềm lên mép ảnh -->
+              <g transform="translate(0 3)" fill="none" stroke="#28040c" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round" opacity="0.22">
+                <use href="#ribbonTailLeft"/>
+                <use href="#ribbonTailRight"/>
               </g>
 
-              <!-- Dải ruy-băng 4 góc xoắn nhẹ thanh mảnh -->
-              <g stroke="#d8bc83" stroke-width="7.8" stroke-linecap="round" stroke-linejoin="round">
-                <use href="#cornerCurl" transform="translate(18 16) rotate(-42)"/>
-                <use href="#cornerCurl" transform="translate(414 16) rotate(42) scale(-1 1)"/>
-                <use href="#cornerCurl" transform="translate(414 296) rotate(138)"/>
-                <use href="#cornerCurl" transform="translate(18 296) rotate(-138) scale(-1 1)"/>
-              </g>
-              <g stroke="url(#satFrame)" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round">
-                <use href="#cornerCurl" transform="translate(18 16) rotate(-42)"/>
-                <use href="#cornerCurl" transform="translate(414 16) rotate(42) scale(-1 1)"/>
-                <use href="#cornerCurl" transform="translate(414 296) rotate(138)"/>
-                <use href="#cornerCurl" transform="translate(18 296) rotate(-138) scale(-1 1)"/>
-              </g>
-              <g stroke="#e894a3" stroke-width="1.4" opacity="0.34" stroke-linecap="round" stroke-linejoin="round">
-                <use href="#cornerCurl" transform="translate(18 16) rotate(-42)"/>
-                <use href="#cornerCurl" transform="translate(414 16) rotate(42) scale(-1 1)"/>
-                <use href="#cornerCurl" transform="translate(414 296) rotate(138)"/>
-                <use href="#cornerCurl" transform="translate(18 296) rotate(-138) scale(-1 1)"/>
+              <!-- Viền chỉ vàng kim mảnh -->
+              <g fill="none" stroke="#d8bc83" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.82">
+                <use href="#ribbonTailLeft"/>
+                <use href="#ribbonTailRight"/>
               </g>
 
-              <!-- Đường viền chỉ vàng + thân lụa đỏ nhung + ánh satin bóng mượt -->
-              <use href="#wavyRectPath" fill="none" stroke="#d8bc83" stroke-width="9.6" stroke-linejoin="round"/>
-              <use href="#wavyRectPath" fill="none" stroke="url(#satFrame)" stroke-width="7.4" stroke-linejoin="round"/>
-              <use href="#wavyRectPath" fill="none" stroke="#e894a3" stroke-width="1.65" stroke-linejoin="round" opacity="0.36"/>
+              <!-- Thân dây lụa đỏ nhung -->
+              <g fill="none" stroke="url(#satTail)" stroke-width="4.4" stroke-linecap="round" stroke-linejoin="round">
+                <use href="#ribbonTailLeft"/>
+                <use href="#ribbonTailRight"/>
+              </g>
+
+              <!-- Ánh satin bóng mảnh dọc thân dây -->
+              <g fill="none" stroke="#f2b2c0" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" opacity="0.46">
+                <use href="#ribbonTailLeft"/>
+                <use href="#ribbonTailRight"/>
+              </g>
             </svg>
-
-            <div id="polaroids" class="polaroid-pair"></div>
           </div>
         </div>
         <p class="motto" data-text="motto"></p>

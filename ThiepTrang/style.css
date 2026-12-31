@@ -111,11 +111,11 @@ img { display: block; width: 100%; object-fit: cover; }
 }
 @keyframes polaroidLeft {
   from { opacity: 0; transform: rotate(-10deg) translate3d(-34px, 34px, 0); }
-  to { opacity: 1; transform: rotate(-3.5deg) translate(4px, 2px); }
+  to { opacity: 1; transform: rotate(-3.5deg) translate(4px, 0); }
 }
 @keyframes polaroidRight {
   from { opacity: 0; transform: rotate(9deg) translate3d(34px, 46px, 0); }
-  to { opacity: 1; transform: rotate(3deg) translate(-4px, 12px); }
+  to { opacity: 1; transform: rotate(3deg) translate(-4px, 10px); }
 }
 @keyframes zoomSoft {
   from { opacity: 0; transform: scale(0.86); }
@@ -290,7 +290,7 @@ img { display: block; width: 100%; object-fit: cover; }
 .emblem .icon { width: 56px; height: 56px; }
 .crest-img { width: 88px; height: 88px; object-fit: contain; margin: 0 auto; }
 .divider-crest { width: 58px; height: 58px; object-fit: contain; flex-shrink: 0; }
-.ribbon-img { width: 58%; max-width: 248px; height: auto; object-fit: contain; margin: 0 auto; mix-blend-mode: multiply; }
+.ribbon-img { width: 57.4%; max-width: 248px; height: auto; object-fit: contain; margin: 0 auto; mix-blend-mode: multiply; }
 .guest {
   font: 600 34px/1.24 var(--serif);
   color: var(--crimson);
@@ -481,13 +481,13 @@ section > h2, footer h2, dialog h2 {
   position: relative;
   z-index: 4;
   color: var(--bronze);
-  margin-bottom: -44px;
+  margin-bottom: -10.2%;
   animation: gentleFloat 5.5s ease-in-out infinite;
 }
 .ribbon-wrap {
   position: relative;
-  aspect-ratio: 432 / 320;
-  padding: 28px 32px 36px;
+  aspect-ratio: 432 / 276;
+  padding: 14px 26px 24px;
   display: flex;
   align-items: center;
 }
@@ -499,12 +499,12 @@ section > h2, footer h2, dialog h2 {
   pointer-events: none;
   overflow: visible;
 }
-.ribbon-back { z-index: 0; }
+.ribbon-front { z-index: 3; }
 @keyframes ribbonDraw {
-  from { opacity: 0; transform: scale(0.96); }
-  to { opacity: 1; transform: scale(1); }
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-.reveal.in-view .ribbon-svg { animation: ribbonDraw 2s .18s var(--ease-luxury) both; }
+.reveal.in-view .ribbon-svg { animation: ribbonDraw 2s .32s var(--ease-luxury) both; }
 .polaroid-pair {
   display: flex;
   justify-content: center;
@@ -522,11 +522,11 @@ section > h2, footer h2, dialog h2 {
   box-shadow: 0 10px 24px #3c181d1f;
   transition: transform .35s ease;
 }
-.polaroid:first-child { position: relative; z-index: 1; transform: rotate(-3.5deg) translate(4px, 2px); }
-.polaroid:last-child { transform: rotate(3deg) translate(-4px, 12px); }
+.polaroid:first-child { position: relative; z-index: 1; transform: rotate(-3.5deg) translate(4px, 0); }
+.polaroid:last-child { transform: rotate(3deg) translate(-4px, 10px); }
 @media (hover: hover) {
-  .polaroid:first-child:hover { transform: rotate(-1deg) translate(4px, 0); z-index: 3; }
-  .polaroid:last-child:hover { transform: rotate(1deg) translate(-4px, 9px); z-index: 3; }
+  .polaroid:first-child:hover { transform: rotate(-1deg) translate(4px, -2px); z-index: 3; }
+  .polaroid:last-child:hover { transform: rotate(1deg) translate(-4px, 7px); z-index: 3; }
 }
 .polaroid img { aspect-ratio: 1; }
 .polaroid figcaption {
