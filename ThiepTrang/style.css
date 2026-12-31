@@ -652,43 +652,98 @@ section > h2, footer h2, dialog h2 {
   animation: heartPulse 2.1s ease-in-out infinite;
 }
 
-#schedule { list-style: none; padding: 0; margin: 28px 0; }
-#schedule li { display: grid; grid-template-columns: 38% 1fr; align-items: center; text-align: left; }
+/* Lịch trình có huy hiệu icon vàng – đỏ nhung */
+#schedule { list-style: none; padding: 0; margin: 30px 0 28px; position: relative; }
+#schedule::before {
+  content: "";
+  position: absolute;
+  left: calc(30% + 24px);
+  top: 26px;
+  bottom: 26px;
+  width: 1px;
+  background: var(--gold);
+  opacity: 0.72;
+}
+#schedule li {
+  display: grid;
+  grid-template-columns: 30% 48px 1fr;
+  align-items: center;
+  padding: 12px 0;
+  text-align: left;
+  position: relative;
+}
 .reveal.in-view #schedule li { animation: luxuryUp 1.85s var(--ease-luxury) both; }
 .reveal.in-view #schedule li:nth-child(2) { animation-delay: .3s; }
 .reveal.in-view #schedule li:nth-child(3) { animation-delay: .58s; }
 .reveal.in-view #schedule li:nth-child(4) { animation-delay: .86s; }
-#schedule time { text-align: right; font-weight: 600; color: var(--crimson); padding-right: 22px; font-variant-numeric: tabular-nums; }
-#schedule span { position: relative; border-left: 1px solid var(--gold); padding: 10px 0 10px 24px; }
-#schedule span::before {
-  content: "";
-  position: absolute;
-  left: -4.5px;
-  top: calc(50% - 4.5px);
-  width: 8px;
-  height: 8px;
-  transform: rotate(45deg);
-  background: var(--crimson);
-  outline: 2px solid var(--card);
+#schedule time {
+  text-align: right;
+  font: 600 18px/1.2 var(--serif);
+  color: var(--crimson);
+  padding-right: 12px;
+  font-variant-numeric: tabular-nums;
 }
+.sched-badge {
+  position: relative;
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  margin: auto;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: var(--ivory);
+  color: var(--crimson);
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 4px 12px #4a06131a;
+}
+.sched-badge .icon { width: 19px; height: 19px; }
+.sched-text { padding-left: 12px; }
+.sched-text strong { display: block; font-size: 15px; font-weight: 600; color: var(--crimson); line-height: 1.3; }
+.sched-text small { display: block; font-size: 13px; color: var(--bronze); line-height: 1.4; margin-top: 2px; }
 .timer h3 { font: 600 26px/1.25 var(--serif); color: var(--crimson); }
 #countdown { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 14px; }
 #countdown div + div { border-left: 1px solid var(--line); }
 #countdown strong { display: block; font: 600 32px/1 var(--serif); font-variant-numeric: tabular-nums lining-nums; color: var(--crimson); }
 #countdown small { font-size: 13px; color: var(--bronze); }
-.events .button { margin-top: 28px; }
 
-/* Khối Đỏ Nhung: Địa điểm + Our Album */
+/* Khối Đỏ Nhung: Hai địa điểm Nhà trai / Nhà gái + Our Album */
 .velvet-band {
   background: var(--texture), linear-gradient(165deg, #740e22, #5f0919 50%, #4a0613);
   color: var(--ivory);
 }
-.venue { padding: 56px 24px 40px; }
+.venue { padding: 56px 20px 44px; }
 .venue .large { animation: gentleFloat 4.2s ease-in-out infinite; }
 .venue .eyebrow, .gallery .eyebrow { color: var(--gold-soft); }
 .venue h2, .gallery h2 { color: var(--ivory); }
-.venue #room { font-weight: 600; margin-bottom: 4px; color: var(--gold-soft); }
-.venue .button { margin-top: 28px; }
+.venues-list { display: grid; gap: 18px; margin-top: 24px; }
+.venue-card {
+  background: #47061280;
+  border: 1px solid #dfc48c66;
+  outline: 1px solid #dfc48c29;
+  outline-offset: -6px;
+  border-radius: 16px;
+  padding: 26px 20px 24px;
+  box-shadow: 0 10px 24px #2202083d;
+}
+.venue-side {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 16px;
+  border-radius: 999px;
+  border: 1px solid #dfc48c88;
+  color: var(--gold-soft);
+  font: 600 13px/1.3 var(--sans);
+}
+.venue-card h3 {
+  font: 600 26px/1.2 var(--serif);
+  color: var(--ivory);
+  margin-bottom: 6px;
+  text-wrap: balance;
+}
+.venue-room { font-weight: 600; color: var(--gold-soft); margin-bottom: 4px; font-size: 14px; }
+.venue-address { font-size: 14px; color: var(--ivory); opacity: 0.94; }
+.venue-card .button { margin-top: 20px; width: 100%; max-width: 260px; }
 
 .velvet-divider {
   display: flex;
@@ -762,6 +817,9 @@ input:not([type=radio]), textarea {
 }
 textarea { border-radius: 22px; padding: 14px 20px; }
 input::placeholder, textarea::placeholder { color: var(--bronze); opacity: 0.9; font-size: 14px; }
+@media (max-width: 420px) {
+  #full-name::placeholder { font-size: 12px; }
+}
 .choices, .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 7px; }
 .choices label { position: relative; }
 .choices input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
@@ -787,7 +845,56 @@ input::placeholder, textarea::placeholder { color: var(--bronze); opacity: 0.9; 
 [role="status"] { text-align: center; color: var(--crimson); font-size: 14px; }
 [role="status"]:empty { display: none; }
 .error { color: #9c1f2e; }
-#show-gift { margin: 14px auto 0; width: 100%; }
+.wish-actions { display: grid; gap: 10px; margin-top: 4px; }
+.wish-actions .button { width: 100%; }
+.public-note { text-align: center; font-size: 13px; color: var(--bronze); margin-top: 2px; }
+
+/* Sổ cưới công khai */
+.guestbook {
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+  text-align: left;
+}
+.guestbook h3 {
+  text-align: center;
+  font: 600 28px/1.2 var(--serif);
+  color: var(--crimson);
+  margin-bottom: 16px;
+}
+.wish-list {
+  display: grid;
+  gap: 12px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+.wish-card {
+  background: var(--card);
+  border: 1px solid #b4925755;
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: 0 4px 12px #3a121b0c;
+}
+.wish-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+.wish-head strong { font: 600 18px/1.2 var(--serif); color: var(--crimson); }
+.wish-head span {
+  flex-shrink: 0;
+  font-size: 12px;
+  color: var(--bronze);
+  padding: 2px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+}
+.wish-card p { font-size: 14px; line-height: 1.55; color: var(--ink); white-space: pre-line; }
+.wish-empty { text-align: center; font-size: 14px; color: var(--bronze); padding: 12px 0; }
+#show-gift { margin: 22px auto 0; width: 100%; }
 
 /* Lời cảm ơn trên nền giấy kem hoa lan */
 footer {

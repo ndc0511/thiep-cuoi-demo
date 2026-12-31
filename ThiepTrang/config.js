@@ -1,9 +1,9 @@
 // Đổi nội dung thiệp tại đây, lưu tệp dưới dạng UTF-8 và tải lại trang.
 // Mẫu 2: Đỏ Nhung - Vàng Kim Cổ Điển (tham khảo phong cách EWedding #15).
-// Các số tài khoản và mã QR bên dưới chỉ dùng để minh họa.
+// Các địa chỉ mẫu thứ hai, số tài khoản và mã QR bên dưới chỉ dùng để minh họa.
 window.WEDDING = {
   DOMAIN: "https://thay-ten-mien.example/", // Đồng thời thay hai thẻ og: trong index.html.
-  RSVP_ENDPOINT: "", // Dán URL Web App kết thúc bằng /exec để ghi vào Google Sheets.
+  RSVP_ENDPOINT: "", // Dán URL Web App Google Apps Script (/exec) để lưu Excel (Google Sheets) & đọc Sổ cưới công khai.
 
   groom: {
     name: "Minh Quân",
@@ -34,16 +34,34 @@ window.WEDDING = {
     },
   },
 
-  // Giờ Việt Nam, sắp xếp theo thời gian. Mốc đầu dùng để đếm ngược và bắt đầu file lịch.
+  // Giờ Việt Nam, sắp xếp theo thời gian. Mốc đầu dùng để đếm ngược.
   event: {
     date: "2027-04-18", // YYYY-MM-DD
     lunarDate: "Nhằm ngày 12 tháng Ba năm Đinh Mùi",
     schedule: [
-      { time: "16:30", label: "Đón khách" },
-      { time: "17:00", label: "Lễ thành hôn" },
-      { time: "18:00", label: "Khai tiệc" },
+      { time: "16:30", label: "Đón khách", note: "Gặp gỡ và chụp ảnh lưu niệm", icon: "camera-icon" },
+      { time: "17:00", label: "Lễ thành hôn", note: "Trao nhẫn và lời thề nguyện", icon: "rings-mini" },
+      { time: "18:00", label: "Khai tiệc", note: "Chung vui cùng hai gia đình", icon: "champagne" },
     ],
     endTime: "21:00",
+    // Hai địa điểm đám cưới: Nhà trai và Nhà gái (thay địa chỉ thật khi dùng).
+    venues: [
+      {
+        side: "Nhà trai",
+        venue: "Dalat Palace Heritage Hotel",
+        room: "Sân vườn bên hồ",
+        address: "02 Trần Phú, Đà Lạt, Lâm Đồng",
+        maps: "https://www.google.com/maps/search/?api=1&query=Dalat+Palace+Heritage+Hotel%2C+02+Tran+Phu%2C+Da+Lat",
+      },
+      {
+        side: "Nhà gái",
+        venue: "Ana Mandara Villas Dalat",
+        room: "Khu vườn thông",
+        address: "Đường Lê Lai, Phường 5, Đà Lạt, Lâm Đồng",
+        maps: "https://www.google.com/maps/search/?api=1&query=Ana+Mandara+Villas+Dalat+Resort",
+      },
+    ],
+    // Khóa tương thích ngược nếu cần dùng 1 địa điểm.
     venue: "Dalat Palace Heritage Hotel",
     room: "Sân vườn bên hồ",
     address: "02 Trần Phú, Đà Lạt, Lâm Đồng",
@@ -80,6 +98,20 @@ window.WEDDING = {
     { src: "./assets/co-dau.jpg", alt: "Cô dâu và bó hoa trắng" },
   ],
 
+  // Lời chúc mẫu cho bản xem trước khi chưa gắn Google Sheets RSVP_ENDPOINT
+  sampleWishes: [
+    {
+      name: "Anh Hoàng và chị Mai",
+      side: "Chú rể",
+      wish: "Chúc hai em trăm năm hạnh phúc, luôn yêu thương và đồng hành cùng nhau trên mọi chặng đường!",
+    },
+    {
+      name: "Bạn Hương",
+      side: "Cô dâu",
+      wish: "Hạnh phúc viên mãn nhé đôi bạn trẻ! Hẹn gặp nhau trong ngày vui rực rỡ sắp tới.",
+    },
+  ],
+
   // Lời mời, nhãn và thông báo
   text: {
     title: "Thiệp mời lễ cưới",
@@ -112,9 +144,8 @@ window.WEDDING = {
     units: ["Ngày", "Giờ", "Phút", "Giây"],
     started: "Ngày vui đã đến!",
     finished: "Cảm ơn bạn đã cùng chúng mình lưu giữ ngày đáng nhớ này.",
-    download: "Tải lịch cưới (.ics)",
-    calendarFile: "le-thanh-hon.ics",
     venueLabel: "Địa điểm tổ chức",
+    venueHeading: "Hai bên gia đình",
     directions: "Chỉ đường Google Maps",
     photos: "Our Album",
     galleryHeading: "Khoảnh khắc của chúng mình",
@@ -124,22 +155,29 @@ window.WEDDING = {
     rsvp: "Hồi âm",
     confirm: "Xác nhận tham dự",
     deadline: "Mong bạn hồi âm trước ngày 05/04/2027 để chúng mình đón tiếp thật chu đáo.",
-    name: "Họ và tên",
-    nameHint: "Nhập họ tên của bạn",
-    side: "Bạn là khách của bên nào?",
-    attendance: "Bạn sẽ đến chung vui chứ?",
-    yes: "Sẽ tham dự",
-    no: "Không thể đến",
+    name: "Dấu ấn của bạn",
+    nameHint: "Để lại tên hoặc dấu ấn để chúng ta nhận ra nhau nhé...",
+    side: "Bạn là người thương của Chú rể hay Cô dâu?",
+    attendance: "Hẹn gặp bạn trong ngày hạnh phúc nhé?",
+    yes: "Hẹn gặp ngày cưới",
+    no: "Gửi yêu thương từ xa",
     count: "Số người tham dự",
     countHint: "Tính cả bạn",
     wish: "Lời chúc",
-    wishHint: "Gửi vài lời chúc đến cô dâu và chú rể…",
-    submit: "Gửi lời chúc & xác nhận",
+    wishHint: "Gửi đôi lời yêu thương đến cô dâu và chú rể...",
+    submitPrivate: "Gửi lời chúc riêng",
+    submitPublic: "Ghi lời chúc vào sổ cưới",
+    publicNote: "Lời chúc trong sổ cưới sẽ được hiển thị công khai.",
     sending: "Đang gửi…",
-    sent: "Đã gửi xác nhận. Cảm ơn bạn đã hồi âm!",
-    simulated: "Gửi thử thành công. Đây là bản xem trước, thông tin chưa được gửi đến Google Sheets.",
+    sentPrivate: "Đã gửi lời chúc riêng thành công và lưu vào bảng Excel. Cảm ơn bạn!",
+    sentPublic: "Đã ghi lời chúc vào sổ cưới công khai và lưu vào bảng Excel. Cảm ơn bạn!",
+    simulatedPrivate: "Gửi thử lời chúc riêng thành công (bản xem trước, chưa kết nối Google Sheets/Excel).",
+    simulatedPublic: "Đã ghi thử vào sổ cưới bên dưới (chỉ lưu tạm trên trình duyệt này cho đến khi kết nối Google Sheets/Excel).",
     failed: "Chưa nhận được xác nhận từ máy chủ. Vui lòng kiểm tra kết nối hoặc liên hệ cô dâu, chú rể.",
-    invalidName: "Vui lòng nhập họ và tên.",
+    invalidName: "Vui lòng nhập tên hoặc dấu ấn của bạn.",
+    invalidPublicWish: "Vui lòng viết lời chúc trước khi ghi vào sổ cưới.",
+    guestbookTitle: "Sổ cưới lời chúc",
+    guestbookEmpty: "Hãy là người đầu tiên gửi lời chúc vào sổ cưới nhé!",
     gift: "Hộp mừng cưới",
     giftNote: "Thông tin mẫu để xem trước. Vui lòng không chuyển tiền.", // Thay khi dùng STK và QR thật.
     bank: "Ngân hàng",

@@ -11,16 +11,62 @@
   <title></title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="./assets/fonts/fonts.css">
-  <link rel="stylesheet" href="./style.css?v=20261231">
-  <script src="./config.js?v=20261231" defer></script>
-  <script src="./script.js?v=20261231" defer></script>
+  <link rel="stylesheet" href="./style.css?v=20261231b">
+  <script src="./config.js?v=20261231b" defer></script>
+  <script src="./script.js?v=20261231b" defer></script>
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <!-- Huy hiệu Song Hỷ cân đối, hài hòa trong khung tròn đôi -->
     <symbol id="double-happiness" viewBox="0 0 64 64">
-      <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="1.35"/>
-      <circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.65"/>
-      <path d="M18 22h11m-5.5-5.5V29M17 29h13m-11 4.5h9v5.5h-9zM19 44h9M35 22h11m-5.5-5.5V29M34 29h13m-11 4.5h9v5.5h-9zM36 44h9M27 25h10M27 36h10M18 48.5h28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+      <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="1.3"/>
+      <circle cx="32" cy="32" r="25.2" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.62"/>
+      <!-- 4 điểm trang trí 4 hướng -->
+      <path d="M32 1.8l1.2 1.4-1.2 1.4-1.2-1.4ZM32 59.4l1.2 1.4-1.2 1.4-1.2-1.4ZM1.8 32l1.4-1.2 1.4 1.2-1.4 1.2ZM59.4 32l1.4-1.2 1.4 1.2-1.4 1.2Z" fill="currentColor" stroke="none" opacity="0.78"/>
+      <!-- Chữ Song Hỷ đối xứng chuẩn nét -->
+      <g fill="currentColor" stroke="none">
+        <!-- Nửa trái 喜 -->
+        <rect x="22" y="17.5" width="2.2" height="8" rx="0.4"/>
+        <rect x="16.8" y="19.6" width="12.6" height="2.05" rx="0.4"/>
+        <rect x="18.2" y="23.8" width="9.8" height="2" rx="0.4"/>
+        <path fill-rule="evenodd" d="M18.2 27.6h9.8v6.2h-9.8v-6.2Zm2.05 1.85v2.5h5.7v-2.5h-5.7Z"/>
+        <rect x="19.4" y="34.8" width="2" height="2.7" rx="0.35"/>
+        <rect x="24.8" y="34.8" width="2" height="2.7" rx="0.35"/>
+        <path fill-rule="evenodd" d="M18.2 40.4h9.8v6.6h-9.8v-6.6Zm2.05 1.9v2.8h5.7v-2.8h-5.7Z"/>
+        <!-- Nửa phải 喜 -->
+        <rect x="39.8" y="17.5" width="2.2" height="8" rx="0.4"/>
+        <rect x="34.6" y="19.6" width="12.6" height="2.05" rx="0.4"/>
+        <rect x="36" y="23.8" width="9.8" height="2" rx="0.4"/>
+        <path fill-rule="evenodd" d="M36 27.6h9.8v6.2H36v-6.2Zm2.05 1.85v2.5h5.7v-2.5h-5.7Z"/>
+        <rect x="37.2" y="34.8" width="2" height="2.7" rx="0.35"/>
+        <rect x="42.6" y="34.8" width="2" height="2.7" rx="0.35"/>
+        <path fill-rule="evenodd" d="M36 40.4h9.8v6.6H36v-6.6Zm2.05 1.9v2.8h5.7v-2.8h-5.7Z"/>
+        <!-- 3 thanh ngang liên kết đôi cân đối chính giữa -->
+        <rect x="27.6" y="23.8" width="8.8" height="2" rx="0.35"/>
+        <rect x="15.8" y="37" width="32.4" height="2.05" rx="0.4"/>
+        <rect x="27.6" y="42.7" width="8.8" height="2" rx="0.35"/>
+      </g>
+    </symbol>
+    <symbol id="camera-icon" viewBox="0 0 24 24">
+      <rect x="3" y="7" width="18" height="13" rx="2.5"/>
+      <path d="M8 7l1.5-2.5h5L16 7"/>
+      <circle cx="12" cy="13.5" r="3.5"/>
+      <circle cx="17.2" cy="10.2" r="0.8" fill="currentColor" stroke="none"/>
+    </symbol>
+    <symbol id="rings-mini" viewBox="0 0 24 24">
+      <circle cx="9" cy="14" r="5"/>
+      <circle cx="15" cy="14" r="5"/>
+      <path d="M10.5 7.5 9 5.5h6l-1.5 2"/>
+    </symbol>
+    <symbol id="champagne" viewBox="0 0 24 24">
+      <path d="M6.5 4h5l-1 6.5a2.4 2.4 0 0 1-4.8-.4ZM8.4 13v6.5M6 19.5h5"/>
+      <path d="M12.5 4h5l1 6.1a2.4 2.4 0 0 1-4.8.4ZM15.6 13v6.5M13 19.5h5"/>
+      <path d="M12 1.8v1.8M9.3 2.5l.8 1.2M14.7 2.5l-.8 1.2"/>
+    </symbol>
+    <symbol id="book-heart" viewBox="0 0 24 24">
+      <rect x="4" y="3" width="16" height="18" rx="2"/>
+      <path d="M8 3v18"/>
+      <path d="M14 14c-1.8-1.3-3-2.5-3-4 0-1.1.8-1.8 1.8-1.8.6 0 1 .3 1.2.8.2-.5.6-.8 1.2-.8 1 0 1.8.7 1.8 1.8 0 1.5-1.2 2.7-3 4Z"/>
     </symbol>
     <symbol id="crane" viewBox="0 0 120 48">
       <path d="M12 31C26 24 40 20 55 24 68 12 88 6 108 10 92 17 79 23 68 29 82 32 95 36 106 42 86 38 69 34 55 32 42 35 28 38 18 42" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
@@ -56,10 +102,6 @@
     </symbol>
     <symbol id="heart-outline" viewBox="0 0 40 38">
       <path d="M20 34.5C16.5 31.3 4.5 22.8 4.5 13.6 4.5 6.4 10.6 3.2 15.2 5.4c2.2 1 3.7 2.8 4.8 4.9 1.1-2.1 2.6-3.9 4.8-4.9 4.6-2.2 10.7 1 10.7 8.2 0 9.2-12 17.7-15.5 20.9Z" fill="#640a1b14" stroke="#7c1427" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
-    <symbol id="calendar-icon" viewBox="0 0 24 24">
-      <rect x="3" y="5" width="18" height="16" rx="2"/>
-      <path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2-2 2 2 2-2"/>
     </symbol>
     <symbol id="pin" viewBox="0 0 24 24">
       <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
@@ -230,14 +272,11 @@
             <thead><tr></tr></thead>
             <tbody></tbody>
           </table>
-          <ol id="schedule"></ol>
+          <ol id="schedule" class="icon-schedule"></ol>
           <div class="timer">
             <h3 id="count-title" data-text="countdown"></h3>
             <div id="countdown"></div>
           </div>
-          <button class="button outline" id="download" type="button">
-            <svg class="icon" aria-hidden="true"><use href="#calendar-icon"/></svg><span data-text="download"></span>
-          </button>
         </div>
       </section>
 
@@ -245,10 +284,8 @@
         <section class="venue reveal">
           <svg class="icon large" aria-hidden="true"><use href="#pin"/></svg>
           <p class="eyebrow anim-up" data-text="venueLabel"></p>
-          <h2 class="anim-up d-1" id="venue"></h2>
-          <p class="anim-up d-2" id="room"></p>
-          <p class="anim-up d-2" id="address"></p>
-          <a class="button ivory-btn anim-up d-3" id="maps" target="_blank" rel="noopener noreferrer" data-text="directions"></a>
+          <h2 class="anim-up d-1" data-text="venueHeading"></h2>
+          <div id="venues" class="venues-list"></div>
         </section>
 
         <div class="velvet-divider" aria-hidden="true">
@@ -275,8 +312,8 @@
           <fieldset>
             <legend data-text="side"></legend>
             <div class="choices">
-              <label><input type="radio" name="side" value="groom" required><span data-side="groom"></span></label>
-              <label><input type="radio" name="side" value="bride" required><span data-side="bride"></span></label>
+              <label><input type="radio" name="side" value="groom" required><span>Chú rể</span></label>
+              <label><input type="radio" name="side" value="bride" required><span>Cô dâu</span></label>
             </div>
           </fieldset>
           <fieldset>
@@ -292,9 +329,24 @@
           <label><span data-text="wish"></span>
             <textarea name="wish" rows="3" maxlength="1000" data-placeholder="wishHint"></textarea>
           </label>
-          <button class="button" type="submit" data-text="submit"></button>
+          <div class="wish-actions">
+            <button class="button" type="submit" data-visibility="private">
+              <svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span data-text="submitPrivate"></span>
+            </button>
+            <button class="button outline" type="submit" data-visibility="public">
+              <svg class="icon" aria-hidden="true"><use href="#book-heart"/></svg><span data-text="submitPublic"></span>
+            </button>
+            <p class="public-note" data-text="publicNote"></p>
+          </div>
           <p id="reply" role="status"></p>
         </form>
+
+        <div class="guestbook">
+          <h3 data-text="guestbookTitle"></h3>
+          <div id="wish-list" class="wish-list" aria-live="polite"></div>
+          <p id="wish-empty" class="wish-empty" data-text="guestbookEmpty"></p>
+        </div>
+
         <button class="button outline" type="button" id="show-gift" aria-haspopup="dialog">
           <svg class="icon" aria-hidden="true"><use href="#present"/></svg><span data-text="gift"></span>
         </button>

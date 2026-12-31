@@ -14,10 +14,12 @@
   if (end <= start) end.setUTCDate(end.getUTCDate() + 1);
   const names = groom.name + " & " + bride.name;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const LOCAL_WISHES_KEY = "thiep_trang_public_wishes_v1";
 
-  function element(tag, content) {
+  function element(tag, content, className) {
     const node = document.createElement(tag);
     if (content != null) node.textContent = content;
+    if (className) node.className = className;
     return node;
   }
 
@@ -76,11 +78,11 @@
   if (config.petals) {
     const petals = $("#petals");
     [4, 13, 21, 78, 86, 93].forEach((left, i) => {
-      const petal = element("i");
-      petal.style.left = left + "%";
-      petal.style.animationDelay = -(i * 6.5) + "s";
-      petal.style.animationDuration = (17 + (i % 4) * 3) + "s";
-      petals.append(petal);
+      const dot = element("i");
+      dot.style.left = left + "%";
+      dot.style.animationDelay = -(i * 6.5) + "s";
+      dot.style.animationDuration = (17 + (i % 4) * 3) + "s";
+      petals.append(dot);
     });
     petals.hidden = false;
   }
@@ -97,8 +99,7 @@
     polaroidWrap.hidden = true;
   } else {
     polaroidItems.forEach(item => {
-      const fig = element("figure");
-      fig.className = "polaroid";
+      const fig = element("figure", null, "polaroid");
       const img = element("img");
       img.loading = "lazy";
       fig.append(img);
@@ -324,11 +325,19 @@
       }
     }
   }
-  for (const { time, label } of wedding.schedule) {
+
+  // Lịch trình kèm huy hiệu icon SVG nổi bật
+  const fallbackIcons = ["camera-icon", "rings-mini", "champagne"];
+  wedding.schedule.forEach(({ time, label, note, icon }, idx) => {
     const item = element("li");
-    item.append(element("time", time), element("span", label));
+    const badge = element("div", null, "sched-badge");
+    badge.append(svgUse(icon || fallbackIcons[idx % fallbackIcons.length], "icon"));
+    const body = element("div", null, "sched-text");
+    body.append(element("strong", label));
+    if (note) body.append(element("small", note));
+    item.append(element("time", time), badge, body);
     $("#schedule").append(item);
-  }
+  });
 
   function startCountdown() {
     const digits = text.units.map(unit => {
@@ -353,51 +362,32 @@
     tick();
   }
 
-  // Xuất file lịch .ics (UTC, CRLF, tối đa 75 byte/dòng)
-  function icsTime(date) {
-    return date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}Z$/, "Z");
-  }
-  function escapeIcs(string) {
-    return string.replace(/\\/g, "\\\\").replace(/\r\n?|\n/g, "\\n").replace(/[,;]/g, "\\$&");
-  }
-  function foldLine(line) {
-    const encoder = new TextEncoder();
-    let bytes = 0;
-    let folded = "";
-    for (const char of line) {
-      const length = encoder.encode(char).length;
-      if (bytes + length > 75) {
-        folded += "\r\n ";
-        bytes = 1;
-      }
-      folded += char;
-      bytes += length;
+  // Hai địa điểm đám cưới (Nhà trai & Nhà gái), tương thích ngược với cấu hình 1 địa điểm
+  const venueList = Array.isArray(wedding.venues) && wedding.venues.length
+    ? wedding.venues
+    : [{
+      side: "",
+      venue: wedding.venue,
+      room: wedding.room,
+      address: wedding.address,
+      maps: wedding.maps,
+    }];
+  const venuesWrap = $("#venues");
+  venueList.forEach((v, idx) => {
+    const card = element("article", null, "venue-card " + (idx % 2 === 0 ? "anim-left d-2" : "anim-right d-3"));
+    if (v.side) card.append(element("span", v.side, "venue-side"));
+    if (v.venue) card.append(element("h3", v.venue));
+    if (v.room) card.append(element("p", v.room, "venue-room"));
+    if (v.address) card.append(element("p", v.address, "venue-address"));
+    if (v.maps) {
+      const link = element("a", text.directions, "button ivory-btn");
+      link.href = v.maps;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      card.append(link);
     }
-    return folded;
-  }
-  $("#download").addEventListener("click", () => {
-    const details = wedding.schedule.map(item => item.time + " " + item.label);
-    details.push(wedding.room, wedding.maps);
-    const lines = [
-      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Thiep Cuoi//VI", "CALSCALE:GREGORIAN",
-      "BEGIN:VEVENT", "UID:" + icsTime(start) + "@" + new URL(config.DOMAIN).hostname,
-      "DTSTAMP:" + icsTime(new Date()), "DTSTART:" + icsTime(start), "DTEND:" + icsTime(end),
-      "SUMMARY:" + escapeIcs(text.title + " - " + names),
-      "LOCATION:" + escapeIcs(wedding.venue + ", " + wedding.address),
-      "DESCRIPTION:" + escapeIcs(details.filter(Boolean).join("\n")),
-      "END:VEVENT", "END:VCALENDAR", "",
-    ];
-    const file = new Blob([lines.map(foldLine).join("\r\n")], { type: "text/calendar;charset=utf-8" });
-    const link = element("a");
-    link.href = URL.createObjectURL(file);
-    link.download = text.calendarFile;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+    venuesWrap.append(card);
   });
-  for (const key of ["venue", "room", "address"]) $("#" + key).textContent = wedding[key];
-  $("#maps").href = wedding.maps;
 
   // Hộp thoại lightbox và mừng cưới (có dự phòng WebView cũ)
   let activeDialog = null;
@@ -480,22 +470,80 @@
     if (activeDialog === box && e.key === "ArrowRight") view(current + 1);
   });
 
-  // Form RSVP
+  // Sổ cưới lời chúc công khai (đọc từ Google Sheets nếu có RSVP_ENDPOINT, xem trước qua localStorage)
+  const wishListEl = $("#wish-list");
+  const wishEmptyEl = $("#wish-empty");
+  let wishes = [];
+
+  function readLocalWishes() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(LOCAL_WISHES_KEY) || "[]");
+      return Array.isArray(saved) ? saved : [];
+    } catch {
+      return [];
+    }
+  }
+  function saveLocalWish(item) {
+    try {
+      const currentList = readLocalWishes();
+      currentList.unshift(item);
+      localStorage.setItem(LOCAL_WISHES_KEY, JSON.stringify(currentList.slice(0, 50)));
+    } catch { /* Trình duyệt riêng tư có thể chặn localStorage. */ }
+  }
+  function renderWishes(items) {
+    wishes = Array.isArray(items) ? items.filter(it => it && it.wish) : [];
+    wishListEl.textContent = "";
+    wishEmptyEl.hidden = wishes.length > 0;
+    wishes.forEach(item => {
+      const card = element("article", null, "wish-card");
+      const head = element("div", null, "wish-head");
+      head.append(element("strong", item.name || text.defaultGuest));
+      if (item.side) head.append(element("span", item.side));
+      card.append(head, element("p", item.wish));
+      wishListEl.append(card);
+    });
+  }
+  async function loadPublicWishes() {
+    const url = config.RSVP_ENDPOINT.trim();
+    if (!url) {
+      const sample = Array.isArray(config.sampleWishes) ? config.sampleWishes : [];
+      renderWishes([...readLocalWishes(), ...sample]);
+      return;
+    }
+    try {
+      const res = await fetch(url);
+      if (!res.ok) throw new Error("GET_WISHES");
+      const data = await res.json();
+      if (data && data.ok && Array.isArray(data.wishes)) renderWishes(data.wishes);
+    } catch {
+      console.warn("Không thể tải sổ cưới công khai.");
+    }
+  }
+  loadPublicWishes();
+
+  // Form RSVP với 2 chế độ: Gửi lời chúc riêng / Ghi lời chúc vào sổ cưới công khai
   const form = $("#rsvp");
   const fullName = $("#full-name");
   const count = form.elements.count;
+  const wishInput = form.elements.wish;
   const reply = $("#reply");
-  const submit = form.querySelector("button");
+  const submitButtons = all("#rsvp button[type=submit]");
   fullName.value = guest.slice(0, fullName.maxLength);
+
+  function setBusy(busy) {
+    submitButtons.forEach(btn => { btn.disabled = busy; });
+  }
   form.addEventListener("input", () => {
     fullName.setCustomValidity("");
-    if (!submit.disabled) reply.textContent = "";
+    wishInput.setCustomValidity("");
+    if (!submitButtons[0].disabled) reply.textContent = "";
     count.disabled = form.elements.attendance.value === "no";
     $(".party").hidden = count.disabled;
   });
+
   async function sendRsvp(payload) {
     const url = config.RSVP_ENDPOINT.trim();
-    if (!url) return text.simulated;
+    if (!url) return payload.visibility === "public" ? text.simulatedPublic : text.simulatedPrivate;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 25000);
     try {
@@ -506,37 +554,55 @@
         signal: controller.signal,
       });
       if (!response.ok || (await response.json()).ok !== true) throw new Error("RSVP");
-      return text.sent;
+      return payload.visibility === "public" ? text.sentPublic : text.sentPrivate;
     } finally {
       clearTimeout(timer);
     }
   }
+
   form.addEventListener("submit", async e => {
     e.preventDefault();
-    if (submit.disabled) return;
+    if (submitButtons[0].disabled) return;
+    const submitter = e.submitter;
+    const visibility = (submitter && submitter.dataset.visibility) === "public" ? "public" : "private";
     const name = fullName.value.trim();
+    const wish = wishInput.value.trim();
     if (!name) {
       fullName.setCustomValidity(text.invalidName);
       fullName.reportValidity();
       return;
     }
+    if (visibility === "public" && !wish) {
+      wishInput.setCustomValidity(text.invalidPublicWish);
+      wishInput.reportValidity();
+      return;
+    }
+    const sideValue = form.elements.side.value;
     const payload = {
       name,
-      side: form.elements.side.value,
+      side: sideValue,
       attendance: form.elements.attendance.value,
       count: count.disabled ? 0 : Number(count.value),
-      wish: form.elements.wish.value.trim(),
+      visibility,
+      wish,
     };
-    submit.disabled = true;
+    setBusy(true);
     reply.classList.remove("error");
     reply.textContent = text.sending;
     try {
-      reply.textContent = await sendRsvp(payload);
+      const message = await sendRsvp(payload);
+      reply.textContent = message;
+      if (visibility === "public" && wish) {
+        const entry = { name, side: sideValue === "groom" ? "Chú rể" : "Cô dâu", wish };
+        if (!config.RSVP_ENDPOINT.trim()) saveLocalWish(entry);
+        renderWishes([entry, ...wishes]);
+        wishInput.value = "";
+      }
     } catch {
       reply.classList.add("error");
       reply.textContent = text.failed;
     } finally {
-      submit.disabled = false;
+      setBusy(false);
     }
   });
 
