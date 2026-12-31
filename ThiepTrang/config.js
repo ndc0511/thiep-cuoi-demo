@@ -44,14 +44,21 @@ window.WEDDING = {
       { time: "17:00", label: "Khai tiệc", note: "Bữa cơm thân mật cùng gia đình", image: "./assets/tl-khai-tiec.png", icon: "champagne" },
     ],
     endTime: "20:00",
-    // Địa điểm tiệc cưới theo bìa thiệp (có thể thêm mục thứ 2 nếu Nhà gái có địa chỉ riêng).
+    // Hai địa điểm đám cưới: Nhà trai (đã điền) và Nhà gái (chờ bổ sung thông tin & link Google Maps).
     venues: [
       {
-        side: "Lễ thành hôn",
+        side: "Nhà trai",
         venue: "Nhà Văn Hóa",
         room: "Thôn Cao 1",
         address: "Xã Chấn Thịnh, Tỉnh Lào Cai",
         maps: "https://www.google.com/maps/search/?api=1&query=Nha+Van+Hoa+Thon+Cao+1+Xa+Chan+Thinh+Tinh+Lao+Cai",
+      },
+      {
+        side: "Nhà gái",
+        venue: "Đang cập nhật",
+        room: "",
+        address: "Địa chỉ và bản đồ sẽ được cập nhật sau.",
+        maps: "",
       },
     ],
     // Khóa tương thích ngược nếu cần dùng 1 địa điểm.
