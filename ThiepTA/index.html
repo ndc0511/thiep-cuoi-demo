@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#640A1B">
+  <meta name="theme-color" content="#4E0E18">
   <!-- Khi triển khai, thay trực tiếp 2 URL tuyệt đối này. Bot chia sẻ có thể không chạy JS. -->
   <meta property="og:url" content="https://thay-ten-mien.example/">
   <meta property="og:image" content="https://thay-ten-mien.example/assets/bia.jpg">
@@ -17,16 +17,38 @@
 </head>
 <body>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
-    <symbol id="double-happiness" viewBox="0 0 64 64">
-      <circle cx="32" cy="32" r="29" fill="none" stroke="currentColor" stroke-width="1.35"/>
-      <circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="0.7" opacity="0.65"/>
-      <path d="M18 22h11m-5.5-5.5V29M17 29h13m-11 4.5h9v5.5h-9zM19 44h9M35 22h11m-5.5-5.5V29M34 29h13m-11 4.5h9v5.5h-9zM36 44h9M27 25h10M27 36h10M18 48.5h28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter"/>
+    <symbol id="heart-outline" viewBox="0 0 32 30">
+      <path d="M16 27C13 24.4 3.5 17.6 3.5 10.6 3.5 5.4 7.8 2.8 11.6 4.4c1.9.8 3.3 2.3 4.4 4.1 1.1-1.8 2.5-3.3 4.4-4.1 3.8-1.6 8.1 1 8.1 6.2 0 7-9.5 13.8-12.5 16.4Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
     </symbol>
-    <symbol id="crane" viewBox="0 0 120 48">
-      <path d="M12 31C26 24 40 20 55 24 68 12 88 6 108 10 92 17 79 23 68 29 82 32 95 36 106 42 86 38 69 34 55 32 42 35 28 38 18 42" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M55 24C44 12 30 7 15 9 29 14 40 20 49 26" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M15 31L4 29 13 33" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round" stroke-linejoin="round"/>
-      <path d="M68 29C60 36 52 40 43 44" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" opacity="0.7"/>
+    <symbol id="heart-mini" viewBox="0 0 36 32">
+      <path d="M18 28.5C14.8 25.6 5 18.8 5 11.6 5 6.4 9.2 3.8 13 5.2c2.2.8 3.8 2.3 5 4.2 1.2-1.9 2.8-3.4 5-4.2 3.8-1.4 8 1.2 8 6.4 0 7.2-9.8 14-13 16.9Z" fill="#f4efe6" stroke="#4e0e18" stroke-width="2.6" stroke-dasharray="1 2.2" stroke-linecap="round"/>
+      <path d="M18 26.2C15.2 23.8 7.5 18.2 7.5 12 7.5 8 10.6 6 13.5 7c1.8.6 3.3 2 4.5 3.8 1.2-1.8 2.7-3.2 4.5-3.8 2.9-1 6 1 6 5 0 6.2-7.7 11.8-10.5 14.2Z" fill="#f4efe6" stroke="#4e0e18" stroke-width="1"/>
+    </symbol>
+    <symbol id="camera-floral" viewBox="0 0 64 56">
+      <rect x="10" y="22" width="44" height="28" rx="4" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <path d="M22 22l4-6h12l4 6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+      <circle cx="32" cy="36" r="8.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="32" cy="36" r="4" fill="none" stroke="currentColor" stroke-width="1.1"/>
+      <circle cx="47" cy="28" r="1.5" fill="currentColor"/>
+      <path d="M16 18c-5-6-3-12 2-12 3 0 4 4 4 7 0-3 2-7 5-7 5 0 6 6 1 12" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+      <path d="M8 22c-3-4-2-9 2-9" fill="none" stroke="currentColor" stroke-width="1.1" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="rings" viewBox="0 0 68 50">
+      <circle cx="24" cy="30" r="13.5" fill="none" stroke="currentColor" stroke-width="1.45"/>
+      <circle cx="44" cy="30" r="13.5" fill="none" stroke="currentColor" stroke-width="1.45"/>
+      <path d="M20 15l-3-5.5 3.5-3.5h7L31 9.5 28 15" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linejoin="round"/>
+      <path d="M17 9.5h14M44 10v5M41.5 12.5h5M54 6v4M52 8h4" fill="none" stroke="currentColor" stroke-width="1.15" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="table-setting" viewBox="0 0 68 56">
+      <circle cx="34" cy="28" r="16" fill="none" stroke="currentColor" stroke-width="1.4"/>
+      <circle cx="34" cy="28" r="11" fill="none" stroke="currentColor" stroke-width="1"/>
+      <path d="M9 12v14c0 3 2 5 4 5v15M13 12v12M17 12v14c0 3-2 5-4 5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>
+      <path d="M56 12v34M56 12c4 3 4 11 0 15" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M26 28c0-3 4-4 8 0 4-4 8-3 8 0s-4 4-8 0c-4 4-8 3-8 0Z" fill="none" stroke="currentColor" stroke-width="1.15"/>
+    </symbol>
+    <symbol id="eucalyptus-trail" viewBox="0 0 60 170">
+      <path d="M36 4C28 48 20 96 18 164" fill="none" stroke="#687a62" stroke-width="2" stroke-linecap="round"/>
+      <path d="M32 22c-16-4-24 6-18 14 8 4 16-4 18-14ZM30 42c16-2 22 8 14 16-8 2-14-6-14-16ZM26 68c-16-4-22 6-16 14 8 4 14-4 16-14ZM24 90c16-2 22 8 14 16-8 2-14-6-14-16ZM20 118c-14-2-18 6-12 14 6 2 12-6 12-14ZM19 140c12-2 16 6 10 14-6 2-10-6-10-14Z" fill="#899c82" stroke="#53634e" stroke-width="0.9"/>
     </symbol>
     <symbol id="mail" viewBox="0 0 24 24">
       <rect x="2" y="5" width="20" height="14" rx="2"/>
@@ -37,26 +59,11 @@
       <ellipse cx="6" cy="17.5" rx="3" ry="2.5"/>
       <ellipse cx="17" cy="15.5" rx="3" ry="2.5"/>
     </symbol>
-    <symbol id="record" viewBox="0 0 44 44">
-      <circle cx="22" cy="22" r="21" fill="#640A1B" stroke="#D4B475" stroke-width="1.4"/>
-      <g stroke="#DFC48C" opacity=".45" stroke-width=".75" fill="none">
-        <circle cx="22" cy="22" r="17.5" stroke-dasharray="16 8 5 26"/>
-        <circle cx="22" cy="22" r="14.5" stroke-dasharray="10 6 8 24"/>
-      </g>
-      <circle cx="22" cy="22" r="10.5" fill="#FBF7F2" stroke="#D4B475" stroke-width="1.1"/>
-      <use href="#note" x="15" y="15" width="14" height="14" stroke="#640A1B" stroke-width="1.9"/>
-    </symbol>
     <symbol id="tracks" viewBox="0 0 24 24">
       <path d="M3 6h12M3 11h9M3 16h6m9 1V8l4-1"/>
       <ellipse cx="15" cy="17.5" rx="3" ry="2.5"/>
     </symbol>
     <symbol id="skip" viewBox="0 0 24 24"><path d="m5 5 10 7-10 7ZM19 5v14"/></symbol>
-    <symbol id="heart" viewBox="0 0 24 24">
-      <path d="M12 21C10 19 2 14 2 8.5 2 2.3 9 1 12 6 15 1 22 2.3 22 8.5 22 14 14 19 12 21Z"/>
-    </symbol>
-    <symbol id="heart-outline" viewBox="0 0 40 38">
-      <path d="M20 34.5C16.5 31.3 4.5 22.8 4.5 13.6 4.5 6.4 10.6 3.2 15.2 5.4c2.2 1 3.7 2.8 4.8 4.9 1.1-2.1 2.6-3.9 4.8-4.9 4.6-2.2 10.7 1 10.7 8.2 0 9.2-12 17.7-15.5 20.9Z" fill="#640a1b14" stroke="#7c1427" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
-    </symbol>
     <symbol id="calendar-icon" viewBox="0 0 24 24">
       <rect x="3" y="5" width="18" height="16" rx="2"/>
       <path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2-2 2 2 2-2"/>
@@ -79,9 +86,10 @@
     <div id="petals" aria-hidden="true" hidden></div>
     <audio id="music" preload="none"></audio>
 
+    <!-- Nút nhạc tròn trắng góc dưới trái giống video -->
     <div class="player" hidden>
       <button type="button" id="sound" class="round">
-        <svg class="icon" aria-hidden="true"><use href="#record"/></svg>
+        <svg class="icon note-icon" aria-hidden="true"><use href="#note"/></svg>
       </button>
       <button type="button" id="pick-track" class="round" aria-controls="track-panel" aria-expanded="false" hidden>
         <svg class="icon" aria-hidden="true"><use href="#tracks"/></svg>
@@ -101,175 +109,229 @@
       </div>
     </div>
 
+    <!-- Màn mở đầu: Phong bì đỏ rượu toàn màn hình + dấu trái tim kem -->
     <header id="welcome" class="welcome">
-      <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-      <div class="masthead">
-        <div class="emblem" aria-hidden="true"><svg class="icon"><use href="#double-happiness"/></svg></div>
-        <p class="eyebrow" data-text="title"></p>
-        <h1 class="names" data-names></h1>
-        <time class="date-line" data-date></time>
+      <div class="cover-top">
+        <p class="cover-kicker" data-text="salutation"></p>
+        <p class="guest" data-guest dir="auto"></p>
       </div>
 
-      <button type="button" id="envelope" class="envelope" data-label="open">
-        <img id="envelope-img" alt="" fetchpriority="high">
-        <svg class="envelope-art" viewBox="0 0 768 512" aria-hidden="true" focusable="false">
-          <defs>
-            <linearGradient id="velvetBase" x1="0" y1="0" x2="0.4" y2="1">
-              <stop stop-color="#801528"/>
-              <stop offset="1" stop-color="#520816"/>
-            </linearGradient>
-            <linearGradient id="velvetFlap" x1="0" y1="0" x2="0.2" y2="1">
-              <stop stop-color="#961c32"/>
-              <stop offset="0.65" stop-color="#701022"/>
-              <stop offset="1" stop-color="#4e0715"/>
-            </linearGradient>
-            <linearGradient id="goldFoil" x1="0" y1="0" x2="1" y2="0.8">
-              <stop stop-color="#9e783d"/>
-              <stop offset="0.32" stop-color="#f7e3a8"/>
-              <stop offset="0.64" stop-color="#c39c57"/>
-              <stop offset="1" stop-color="#edd192"/>
-            </linearGradient>
-            <radialGradient id="goldWax" cx="0.35" cy="0.25" r="0.8">
-              <stop stop-color="#fff0c5"/>
-              <stop offset="0.65" stop-color="#d4b06b"/>
-              <stop offset="1" stop-color="#9f7a3c"/>
-            </radialGradient>
-            <g id="corner-filigree" fill="none" stroke="url(#goldFoil)" stroke-width="1.8" stroke-linecap="round">
-              <path d="M0 0H66M0 0V66M10 10C22 10 26 24 38 24M10 10C10 22 24 26 24 38"/>
-              <circle cx="14" cy="14" r="3" fill="url(#goldFoil)" stroke="none"/>
-            </g>
-          </defs>
-          <g class="envelope-paper">
-            <rect x="114" y="88" width="540" height="336" rx="8" fill="#460613"/>
-            <path fill="url(#velvetBase)" d="M114 416 384 190 654 416Z"/>
-            <path fill="#6d0e20" d="M114 96 364 274 114 416Z" opacity="0.72"/>
-            <path fill="#5d0a1a" d="M654 96 404 274 654 416Z" opacity="0.72"/>
-            <path fill="url(#velvetBase)" d="M114 420 356 232Q384 210 412 232L654 420Z"/>
-            <rect x="122" y="96" width="524" height="320" rx="5" fill="none" stroke="url(#goldFoil)" stroke-width="1.5" opacity="0.7"/>
-            <use href="#corner-filigree" transform="translate(128 102)"/>
-            <use href="#corner-filigree" transform="translate(640 102) scale(-1 1)"/>
-            <use href="#corner-filigree" transform="translate(128 410) scale(1 -1)"/>
-            <use href="#corner-filigree" transform="translate(640 410) scale(-1 -1)"/>
-          </g>
-          <g class="flap">
-            <path fill="#26030a" opacity="0.4" d="M114 90H654L642 138 398 318Q384 328 370 318L126 138Z"/>
-            <path class="envelope-paper" fill="url(#velvetFlap)" d="M114 88H654L640 128 398 304Q384 314 370 304L128 128Z"/>
-            <path fill="none" stroke="url(#goldFoil)" stroke-width="2.4" d="M124 90 137 123 372 294Q384 303 396 294L631 123 644 90"/>
-            <path fill="none" stroke="url(#goldFoil)" stroke-width="1" opacity="0.7" d="M148 94 158 118 374 275Q384 282 394 275L610 118 620 94"/>
-          </g>
-          <g class="seal">
-            <path stroke="#86622f" stroke-width="3" fill="url(#goldFoil)" d="M384 226C414 224 443 240 451 271S460 321 440 345 402 367 381 366 347 361 329 343 309 299 318 272 353 228 384 226Z"/>
-            <circle cx="384" cy="296" r="57" fill="url(#goldWax)" stroke="#86622f" stroke-width="2.6"/>
-            <circle cx="384" cy="296" r="49" fill="none" stroke="#640a1b" stroke-width="1.4" opacity="0.65"/>
-            <text id="monogram" x="384" y="313" text-anchor="middle"></text>
-          </g>
-        </svg>
-      </button>
+      <h1 class="cover-names" id="cover-names"></h1>
 
-      <div class="addressed">
-        <p data-text="salutation"></p>
-        <p class="guest" data-guest dir="auto"></p>
-        <button id="open" class="button ivory-btn" type="button">
-          <svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span data-text="open"></span>
+      <div class="cover-flap" aria-hidden="true">
+        <svg viewBox="0 0 480 230" preserveAspectRatio="none" focusable="false">
+          <defs>
+            <linearGradient id="flapGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop stop-color="#5d131f"/>
+              <stop offset="1" stop-color="#3c0911"/>
+            </linearGradient>
+          </defs>
+          <path d="M0 0 L240 162 L480 0 L480 230 L0 230 Z" fill="#32060d" opacity="0.5"/>
+          <path d="M0 0 L240 150 L480 0 Z" fill="url(#flapGrad)" stroke="#6d1c29" stroke-width="1"/>
+        </svg>
+      </div>
+
+      <div class="cover-action">
+        <button type="button" id="envelope" class="heart-seal-btn" data-label="open">
+          <img id="envelope-img" alt="" fetchpriority="high">
+          <svg class="envelope-art heart-seal-art" viewBox="0 0 96 90" aria-hidden="true" focusable="false">
+            <defs>
+              <radialGradient id="creamSeal" cx="0.34" cy="0.28" r="0.78">
+                <stop stop-color="#fffdf9"/>
+                <stop offset="0.6" stop-color="#f4efe6"/>
+                <stop offset="1" stop-color="#d8ccbc"/>
+              </radialGradient>
+            </defs>
+            <path d="M48 82C41 76 10 53 10 30 10 15 21 6 33 6c7 0 12 4 15 10 3-6 8-10 15-10 12 0 23 9 23 24 0 23-31 46-38 52Z" fill="url(#creamSeal)" stroke="#c7b8a3" stroke-width="1.4"/>
+            <path d="M48 73C42 68 18 49 18 30 18 19 25 14 33 14c6 0 11 4 15 10 4-6 9-10 15-10 8 0 15 5 15 16 0 19-24 38-30 43Z" fill="none" stroke="#c8b7a0" stroke-width="1" opacity="0.8"/>
+          </svg>
         </button>
+        <button id="open" class="cover-open-link" type="button" data-text="open"></button>
       </div>
     </header>
 
     <main id="invitation" hidden>
-      <section class="hero" id="top" tabindex="-1">
-        <img id="cover" alt="">
-        <div class="hero-caption">
-          <p class="eyebrow" data-text="saveDate"></p>
-          <h1 class="names" data-names></h1>
-          <time class="date-line" data-date></time>
+      <!-- 1. Phong bì đỏ rượu vỏ sò mở sẵn, thẻ & Polaroid trồi lên + Đếm ngược -->
+      <section class="envelope-hero" id="top" tabindex="-1">
+        <div class="pocket-scene">
+          <svg class="trailing-sprig" aria-hidden="true"><use href="#eucalyptus-trail"/></svg>
+
+          <!-- Nền sau phong bì vỏ sò -->
+          <div class="pocket-back" aria-hidden="true"></div>
+
+          <!-- Nội dung trồi lên từ trong túi phong bì -->
+          <div class="pocket-inserts">
+            <div class="mini-polaroids" id="polaroids"></div>
+
+            <div class="scallop-card">
+              <img class="card-bouquet" src="./assets/bouquet-wine.svg" alt="" aria-hidden="true">
+              <p class="card-names" data-names></p>
+              <div class="lace-badge">
+                <img src="./assets/lace-heart.svg" alt="" aria-hidden="true">
+                <div class="lace-badge-text">
+                  <span data-text="saveDate"></span>
+                  <time id="badge-date"></time>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Túi trước phong bì đỏ rượu kèm con dấu oval monogram -->
+          <div class="pocket-front" aria-hidden="true">
+            <div class="oval-crest">
+              <span id="monogram"></span>
+            </div>
+          </div>
+        </div>
+
+        <h2 class="chapter-heading" data-text="newChapter"></h2>
+        <div class="timer">
+          <p id="count-title" class="sr-only" data-text="countdown"></p>
+          <div id="countdown" class="countdown-colon"></div>
         </div>
       </section>
 
-      <section class="bridge reveal" aria-hidden="false">
-        <div class="crane-mark" aria-hidden="true"><svg class="icon"><use href="#crane"/></svg></div>
-        <div id="polaroids" class="polaroid-pair"></div>
-        <p class="motto" data-text="motto"></p>
-      </section>
+      <!-- 2. Ảnh đôi tràn viền #1 -->
+      <figure class="photo-band reveal">
+        <img id="band-1" alt="" loading="lazy">
+      </figure>
 
-      <section class="letter reveal">
-        <div class="emblem anim-zoom" aria-hidden="true"><svg class="icon"><use href="#double-happiness"/></svg></div>
-        <p class="anim-up d-1" data-text="salutation"></p>
-        <h2 class="guest anim-up d-2" data-guest dir="auto"></h2>
-        <p class="anim-up d-3" data-text="invitation"></p>
-        <p class="italic anim-up d-4" data-text="welcome"></p>
-      </section>
-
-      <section class="families reveal">
-        <p class="eyebrow anim-up" data-text="familyIntro"></p>
-        <h2 class="anim-up d-1" data-text="familyHeading"></h2>
-        <div id="couple"></div>
-        <template id="person">
-          <article>
-            <div class="matte-frame"><img alt="" loading="lazy"></div>
-            <small class="eyebrow"></small>
+      <!-- 3. Gia đình hai bên + Mề đay bầu dục đỏ rượu + Lịch trái tim ren -->
+      <section class="families-invite reveal">
+        <div class="parents-grid" id="parents-grid"></div>
+        <template id="family-col">
+          <div class="family-col">
             <h3></h3>
-            <h4></h4>
             <div class="parents"></div>
-          </article>
-        </template>
-      </section>
-
-      <section class="events reveal">
-        <div class="events-card">
-          <p class="eyebrow anim-up" data-text="calendarLabel"></p>
-          <h2 class="anim-up d-1" data-text="dateHeading"></h2>
-          <div class="date-lockup anim-zoom d-2" aria-hidden="true">
-            <span id="split-month"></span>
-            <strong id="split-day"></strong>
-            <span id="split-year"></span>
           </div>
-          <time class="anim-up d-3" id="event-day"></time>
-          <p class="italic anim-up d-3" id="lunar"></p>
+        </template>
+
+        <div class="invite-lead">
+          <p data-text="invitation"></p>
+          <p class="guest" data-guest dir="auto"></p>
+        </div>
+
+        <div class="oval-medallion anim-zoom d-1">
+          <img class="medallion-bouquet" src="./assets/bouquet-wine.svg" alt="" aria-hidden="true">
+          <div class="oval-inner">
+            <h2 class="names" data-names></h2>
+            <p class="medallion-sub" data-text="organizedAt"></p>
+            <p class="medallion-time" id="medallion-time"></p>
+            <div class="date-split" aria-hidden="true">
+              <span id="split-month"></span>
+              <strong id="split-day"></strong>
+              <span id="split-year"></span>
+            </div>
+            <time class="sr-only" id="event-day"></time>
+            <p class="medallion-lunar" id="lunar"></p>
+            <div class="medallion-venue">
+              <p class="venue-prefix"><span data-text="venuePrefix"></span> <strong id="venue"></strong></p>
+              <p id="room"></p>
+              <p id="address"></p>
+            </div>
+            <a class="medallion-map" id="maps" target="_blank" rel="noopener noreferrer">
+              <svg class="icon" aria-hidden="true"><use href="#pin"/></svg><span data-text="directions"></span>
+            </a>
+          </div>
+          <img class="medallion-lily" src="./assets/calla-lily.svg" alt="" aria-hidden="true">
+        </div>
+
+        <div class="calendar-wrap anim-up d-2">
           <table class="month">
             <caption></caption>
             <thead><tr></tr></thead>
             <tbody></tbody>
           </table>
-          <ol id="schedule"></ol>
-          <div class="timer">
-            <h3 id="count-title" data-text="countdown"></h3>
-            <div id="countdown"></div>
-          </div>
-          <button class="button outline" id="download" type="button">
+          <button class="button outline-pill" id="download" type="button">
             <svg class="icon" aria-hidden="true"><use href="#calendar-icon"/></svg><span data-text="download"></span>
           </button>
         </div>
       </section>
 
-      <div class="velvet-band">
-        <section class="venue reveal">
-          <svg class="icon large" aria-hidden="true"><use href="#pin"/></svg>
-          <p class="eyebrow anim-up" data-text="venueLabel"></p>
-          <h2 class="anim-up d-1" id="venue"></h2>
-          <p class="anim-up d-2" id="room"></p>
-          <p class="anim-up d-2" id="address"></p>
-          <a class="button ivory-btn anim-up d-3" id="maps" target="_blank" rel="noopener noreferrer" data-text="directions"></a>
-        </section>
+      <!-- 4. Ảnh đôi tràn viền #2 -->
+      <figure class="photo-band reveal">
+        <img id="band-2" alt="" loading="lazy">
+      </figure>
 
-        <div class="velvet-divider" aria-hidden="true">
-          <span></span>
-          <svg class="icon"><use href="#double-happiness"/></svg>
-          <span></span>
+      <!-- 5. Phong bì Timeline & Lịch trình nút trái tim kèm icon nét mảnh -->
+      <section class="timeline-section reveal">
+        <div class="timeline-pocket">
+          <div class="pocket-back" aria-hidden="true"></div>
+          <div class="timeline-photo-insert">
+            <img class="timeline-bouquet" src="./assets/bouquet-wine.svg" alt="" aria-hidden="true">
+            <div class="timeline-polaroid"><img id="timeline-photo" alt="" loading="lazy"></div>
+          </div>
+          <div class="pocket-front timeline-front">
+            <h2 data-text="timelineHeading"></h2>
+          </div>
         </div>
 
-        <section class="gallery reveal">
-          <p class="eyebrow anim-up" data-text="photos"></p>
-          <h2 class="anim-up d-1" data-text="galleryHeading"></h2>
-          <div id="album"></div>
-        </section>
-      </div>
+        <div class="heart-timeline-wrap">
+          <img class="timeline-lily" src="./assets/calla-lily.svg" alt="" aria-hidden="true">
+          <ol id="schedule" class="heart-timeline"></ol>
+        </div>
+      </section>
 
+      <!-- 6. Ảnh đôi tràn viền #3 -->
+      <figure class="photo-band reveal">
+        <img id="band-3" alt="" loading="lazy">
+      </figure>
+
+      <!-- 7. Story of love collage & 3 chương chuyện tình -->
+      <section class="story-section reveal">
+        <div class="story-collage">
+          <div class="story-card anim-left d-1">
+            <div class="story-lace">
+              <img src="./assets/lace-heart.svg" alt="" aria-hidden="true">
+              <span data-text="storyTitle"></span>
+            </div>
+            <p class="story-sub" data-text="storySub"></p>
+            <img class="story-lily" src="./assets/calla-lily.svg" alt="" aria-hidden="true">
+          </div>
+          <div class="story-portraits" id="couple"></div>
+          <template id="person">
+            <figure class="story-portrait">
+              <img alt="" loading="lazy">
+              <figcaption></figcaption>
+            </figure>
+          </template>
+        </div>
+
+        <div id="story-chapters" class="story-chapters"></div>
+        <img class="peeking-heart" src="./assets/lace-heart.svg" alt="" aria-hidden="true">
+      </section>
+
+      <!-- 8. Album Carousel tràn ngang + dải thumbnail trượt -->
+      <section class="gallery reveal">
+        <div id="carousel" class="carousel">
+          <div class="carousel-stage">
+            <button type="button" id="slide-open" class="slide-button" aria-haspopup="dialog">
+              <img id="slide-img" alt="">
+            </button>
+            <button type="button" id="slide-prev" class="stage-arrow prev" data-label="previous">
+              <svg class="icon" aria-hidden="true"><use href="#angle"/></svg>
+            </button>
+            <button type="button" id="slide-next" class="stage-arrow next" data-label="next">
+              <svg class="icon" aria-hidden="true"><use href="#angle"/></svg>
+            </button>
+          </div>
+          <div class="thumb-bar">
+            <button type="button" id="thumb-prev" class="thumb-arrow prev" data-label="previous">
+              <svg class="icon" aria-hidden="true"><use href="#angle"/></svg>
+            </button>
+            <div id="thumbs" class="thumbs" role="group" data-label="photos"></div>
+            <button type="button" id="thumb-next" class="thumb-arrow next" data-label="next">
+              <svg class="icon" aria-hidden="true"><use href="#angle"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. RSVP viền đỏ rượu bo tròn pill + nút Hộp mừng cưới đặc -->
       <section class="rsvp reveal">
-        <p class="eyebrow" data-text="rsvp"></p>
-        <h2 data-text="confirm"></h2>
-        <p data-text="deadline"></p>
+        <p class="rsvp-intro anim-up" data-text="deadline"></p>
         <form id="rsvp">
-          <label><span data-text="name"></span>
+          <label><span class="sr-only" data-text="name"></span>
             <input id="full-name" name="name" autocomplete="name" required maxlength="120" data-placeholder="nameHint">
           </label>
           <fieldset>
@@ -289,23 +351,27 @@
           <label class="party"><span data-text="count"></span> <small data-text="countHint"></small>
             <input type="number" name="count" inputmode="numeric" min="1" max="99" value="1" required>
           </label>
-          <label><span data-text="wish"></span>
-            <textarea name="wish" rows="3" maxlength="1000" data-placeholder="wishHint"></textarea>
+          <label><span class="sr-only" data-text="wish"></span>
+            <textarea name="wish" rows="4" maxlength="1000" data-placeholder="wishHint"></textarea>
           </label>
-          <button class="button" type="submit" data-text="submit"></button>
+          <button class="button outline-pill" type="submit" data-text="submit"></button>
           <p id="reply" role="status"></p>
         </form>
-        <button class="button outline" type="button" id="show-gift" aria-haspopup="dialog">
+        <button class="button solid-pill" type="button" id="show-gift" aria-haspopup="dialog">
           <svg class="icon" aria-hidden="true"><use href="#present"/></svg><span data-text="gift"></span>
         </button>
       </section>
 
+      <!-- 10. Ảnh cuối tràn viền phủ đỏ rượu + Thank you! -->
       <footer class="reveal">
-        <div class="emblem" aria-hidden="true"><svg class="icon"><use href="#heart"/></svg></div>
-        <h2 class="anim-up" data-text="thanks"></h2>
-        <p class="anim-up d-1" data-text="farewell"></p>
-        <p class="names anim-zoom d-2" data-names></p>
-        <a href="#top" class="back anim-up d-3" data-text="backTop"></a>
+        <div class="closing-photo">
+          <img id="closing-img" alt="" loading="lazy">
+          <div class="closing-scrim">
+            <h2 class="anim-right" data-text="thanks"></h2>
+            <p class="anim-up d-1" data-text="farewell"></p>
+            <a href="#top" class="back anim-up d-2" data-text="backTop"></a>
+          </div>
+        </div>
       </footer>
     </main>
   </div>
@@ -337,7 +403,7 @@
           <div><dt data-text="holder"></dt><dd id="holder"></dd></div>
           <div><dt data-text="number"></dt><dd id="number"></dd></div>
         </dl>
-        <button class="button" type="button" id="copy-number">
+        <button class="button solid-pill" type="button" id="copy-number">
           <svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span data-text="copy"></span>
         </button>
         <p id="copy-status" role="status"></p>

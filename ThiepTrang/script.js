@@ -15,10 +15,9 @@
   const names = groom.name + " & " + bride.name;
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
-  function element(tag, content, className) {
+  function element(tag, content) {
     const node = document.createElement(tag);
     if (content != null) node.textContent = content;
-    if (className) node.className = className;
     return node;
   }
 
@@ -31,10 +30,6 @@
     use.setAttribute("href", "#" + id);
     svg.append(use);
     return svg;
-  }
-
-  function initial(person) {
-    return person.name.trim().normalize("NFC").charAt(0).toLocaleUpperCase("vi");
   }
 
   function photo(img, src, alt, onMissing) {
@@ -64,88 +59,72 @@
   all("[data-side]").forEach(el => { el.textContent = config[el.dataset.side].side; });
   all("[data-guest]").forEach(el => { el.textContent = guest || text.defaultGuest; });
   all("[data-names]").forEach(el => {
-    el.append(element("span", groom.name), " ", element("span", bride.name));
+    el.append(element("span", groom.name), " & ", element("span", bride.name));
+  });
+  all("[data-date]").forEach(el => {
+    el.dateTime = wedding.date;
+    el.textContent = [pad(day), pad(month), year].join(" / ");
   });
 
-  // Tên xếp chéo trên phong bì đỏ rượu màn mở đầu
-  const coverNames = $("#cover-names");
-  coverNames.append(element("span", groom.name, "name-top"), element("span", bride.name, "name-bottom"));
-
-  $("#badge-date").dateTime = wedding.date;
-  $("#badge-date").textContent = [pad(day), pad(month), year].join(".");
-  $("#monogram").textContent = initial(groom) + initial(bride);
-
+  $("#monogram").textContent = [groom, bride].map(person =>
+    person.name.trim().normalize("NFC").charAt(0).toLocaleUpperCase("vi")
+  ).join("");
   const art = $(".envelope-art");
   art.toggleAttribute("hidden", config.useSvgEnvelope === false);
   photo($("#envelope-img"), config.envelope, "", () => art.removeAttribute("hidden"));
 
-  // Cặp Polaroid trồi lên từ bên trái túi phong bì
+  if (config.petals) {
+    const petals = $("#petals");
+    [4, 13, 21, 78, 86, 93].forEach((left, i) => {
+      const petal = element("i");
+      petal.style.left = left + "%";
+      petal.style.animationDelay = -(i * 6.5) + "s";
+      petal.style.animationDuration = (17 + (i % 4) * 3) + "s";
+      petals.append(petal);
+    });
+    petals.hidden = false;
+  }
+
+  photo($("#cover"), config.cover, config.coverAlt, () => { $(".hero").classList.add("no-cover"); });
+
+  // Cặp ảnh Polaroid nghiêng chồng nhẹ sau hero
   const polaroidItems = (Array.isArray(config.polaroids) && config.polaroids.length
     ? config.polaroids
     : config.album.slice(0, 2)
   ).filter(item => item && item.src).slice(0, 2);
-  polaroidItems.forEach(item => {
-    const box = element("div", null, "mini-pol");
-    const img = element("img");
-    img.loading = "lazy";
-    box.append(img);
-    $("#polaroids").append(box);
-    photo(img, item.src, item.alt || "", () => box.remove());
-  });
-
-  // 3 dải ảnh tràn viền xen kẽ
-  const bands = Array.isArray(config.bandPhotos) ? config.bandPhotos : [];
-  ["#band-1", "#band-2", "#band-3"].forEach((sel, i) => {
-    const img = $(sel);
-    const data = bands[i] || config.album[i];
-    photo(img, data && data.src, (data && data.alt) || config.coverAlt, () => {
-      img.closest(".photo-band").hidden = true;
-    });
-  });
-
-  photo($("#timeline-photo"), config.timelinePhoto || config.cover, config.timelineAlt || config.coverAlt, () => {
-    $(".timeline-polaroid").hidden = true;
-  });
-  photo($("#closing-img"), config.closingPhoto || config.cover, config.closingAlt || config.coverAlt, () => {
-    $(".closing-photo").style.minHeight = "280px";
-  });
-
-  // Hai cột gia đình
-  for (const person of [groom, bride]) {
-    const col = $("#family-col").content.firstElementChild.cloneNode(true);
-    col.querySelector("h3").textContent = person.side;
-    person.parents.forEach(line => col.querySelector(".parents").append(element("p", line)));
-    $("#parents-grid").append(col);
-  }
-
-  // Hai ảnh chân dung xếp chồng bên phải Story of love
-  for (const person of [groom, bride]) {
-    const fig = $("#person").content.firstElementChild.cloneNode(true);
-    photo(fig.querySelector("img"), person.photo, person.fullName, () => fig.remove());
-    fig.querySelector("figcaption").textContent = person.role + " " + person.name;
-    $("#couple").append(fig);
-  }
-
-  // 3 chương chuyện tình cách nhau bằng trái tim ren mini
-  const storyList = Array.isArray(config.story) ? config.story : [];
-  if (!storyList.length) {
-    $("#story-chapters").hidden = true;
+  const polaroidWrap = $("#polaroids");
+  if (!polaroidItems.length) {
+    polaroidWrap.hidden = true;
   } else {
-    storyList.forEach((chapter, idx) => {
-      if (idx > 0) {
-        const div = element("div", null, "chapter-divider");
-        div.setAttribute("aria-hidden", "true");
-        div.append(svgUse("heart-mini", "icon"));
-        $("#story-chapters").append(div);
-      }
-      const artEl = element("article", null, "story-chapter anim-up");
-      const heading = [chapter.year, chapter.title].filter(Boolean).join(" — ");
-      artEl.append(element("h3", heading), element("p", chapter.body));
-      $("#story-chapters").append(artEl);
+    polaroidItems.forEach(item => {
+      const fig = element("figure");
+      fig.className = "polaroid";
+      const img = element("img");
+      img.loading = "lazy";
+      fig.append(img);
+      if (item.caption) fig.append(element("figcaption", item.caption));
+      polaroidWrap.append(fig);
+      photo(img, item.src, item.alt || "", () => {
+        fig.remove();
+        if (!polaroidWrap.children.length) polaroidWrap.hidden = true;
+      });
     });
   }
 
-  // Nhạc nền MP3 cục bộ (chỉ phát trong thao tác mở phong bì)
+  for (const person of [groom, bride]) {
+    const card = $("#person").content.firstElementChild.cloneNode(true);
+    card.className = person === groom ? "anim-left d-2" : "anim-right d-3";
+    photo(card.querySelector("img"), person.photo, person.fullName, () => {
+      card.querySelector(".matte-frame").hidden = true;
+    });
+    card.querySelector("small").textContent = person.role;
+    card.querySelector("h3").textContent = person.fullName;
+    card.querySelector("h4").textContent = person.side;
+    person.parents.forEach(line => card.querySelector(".parents").append(element("p", line)));
+    $("#couple").append(card);
+  }
+
+  // Nhạc nền MP3 cục bộ (đồng bộ thao tác mở phong bì)
   const music = $("#music");
   const sound = $("#sound");
   const player = $(".player");
@@ -312,20 +291,18 @@
       $("#top").focus({ preventScroll: true });
       observeSections();
       startCountdown();
-    }, reduceMotion.matches ? 0 : 420);
+    }, reduceMotion.matches ? 0 : 460);
   }
   $("#envelope").addEventListener("click", openInvitation);
   $("#open").addEventListener("click", openInvitation);
 
-  // Mề đay bầu dục + lịch tháng trái tim + timeline nút trái tim kèm icon
-  $("#medallion-time").textContent = wedding.schedule[0].time + ", " + text.days[weekday];
+  // Bộ số ngày lớn + lịch tháng với dấu trái tim đỏ nhung
   $("#split-month").textContent = text.month + " " + pad(month);
   $("#split-day").textContent = pad(day);
   $("#split-year").textContent = (text.yearLabel || "Năm") + " " + year;
   $("#event-day").dateTime = wedding.date;
   $("#event-day").textContent = text.days[weekday] + ", " + [pad(day), pad(month), year].join("/");
   $("#lunar").textContent = wedding.lunarDate;
-
   $(".month caption").textContent = text.month + " " + pad(month) + " / " + year;
   for (const name of text.weekdays) {
     const th = element("th", name);
@@ -342,30 +319,20 @@
       cell.append(element("span", d));
       if (d === day) {
         cell.className = "selected";
-        cell.append(svgUse("heart-mini", "cal-heart"));
+        cell.append(svgUse("heart-outline", "heart-mark"));
         cell.setAttribute("aria-label", $("#event-day").textContent + " - " + text.calendarLabel);
       }
     }
   }
+  for (const { time, label } of wedding.schedule) {
+    const item = element("li");
+    item.append(element("time", time), element("span", label));
+    $("#schedule").append(item);
+  }
 
-  const fallbackIcons = ["camera-floral", "rings", "table-setting"];
-  wedding.schedule.forEach(({ time, label, icon }, idx) => {
-    const li = element("li");
-    const artWrap = element("div", null, "tl-art");
-    artWrap.append(svgUse(icon || fallbackIcons[idx % fallbackIcons.length], "icon"));
-    const node = element("div", null, "tl-node");
-    node.append(svgUse("heart-outline", "icon"));
-    const info = element("div", null, "tl-text");
-    info.append(element("time", time), element("span", label));
-    li.append(artWrap, node, info);
-    $("#schedule").append(li);
-  });
-
-  // Đếm ngược kiểu số ngăn bằng dấu hai chấm (60 : 01 : 01 : 12)
   function startCountdown() {
-    const digits = text.units.map((unit, idx) => {
-      if (idx > 0) $("#countdown").append(element("span", ":", "sep"));
-      const block = element("div", null, "unit");
+    const digits = text.units.map(unit => {
+      const block = element("div");
       const value = element("strong");
       block.append(value, element("small", unit));
       $("#countdown").append(block);
@@ -375,7 +342,6 @@
       const remaining = Math.ceil((start.getTime() - Date.now()) / 1000);
       if (remaining <= 0) {
         $("#countdown").hidden = true;
-        $("#count-title").classList.remove("sr-only");
         $("#count-title").textContent = Date.now() < end ? text.started : text.finished;
         return;
       }
@@ -433,7 +399,7 @@
   for (const key of ["venue", "room", "address"]) $("#" + key).textContent = wedding[key];
   $("#maps").href = wedding.maps;
 
-  // Dialog lightbox & hộp mừng cưới
+  // Hộp thoại lightbox và mừng cưới (có dự phòng WebView cũ)
   let activeDialog = null;
   let opener = null;
   function show(dialog) {
@@ -458,99 +424,60 @@
     dialog.addEventListener("cancel", e => { e.preventDefault(); close(); });
   });
 
-  // Carousel album + thanh thumbnail cuộn ngang
   const box = $("#lightbox");
   const photoList = config.album.filter(item => item.src);
-  const thumbs = $("#thumbs");
-  const slideImg = $("#slide-img");
   let current = 0;
-
-  function syncCarousel(animate) {
-    if (!photoList.length) {
-      $(".gallery").hidden = true;
-      return;
-    }
-    const item = photoList[current];
-    if (animate && !reduceMotion.matches) {
-      slideImg.classList.remove("swap");
-      void slideImg.offsetWidth;
-      slideImg.classList.add("swap");
-    }
-    photo(slideImg, item.src, item.alt, () => removePhoto(item));
-    $("#slide-prev").hidden = $("#slide-next").hidden = photoList.length <= 1;
-    Array.from(thumbs.children).forEach((btn, i) => {
-      btn.setAttribute("aria-current", String(i === current));
-      if (i === current && animate && btn.scrollIntoView) {
-        btn.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
-      }
-    });
-  }
-
-  function view(index, animate = true) {
+  function view(index) {
     if (!photoList.length) return;
     current = (index + photoList.length) % photoList.length;
-    syncCarousel(animate);
-    if (activeDialog === box) {
-      const item = photoList[current];
-      photo($("#enlarged"), item.src, item.alt, () => removePhoto(item));
-      $("#position").textContent = (current + 1) + " / " + photoList.length;
-      $("#prev").hidden = $("#next").hidden = photoList.length <= 1;
-    }
+    const item = photoList[current];
+    photo($("#enlarged"), item.src, item.alt, () => removePhoto(item));
+    $("#position").textContent = (current + 1) + " / " + photoList.length;
+    $("#prev").hidden = $("#next").hidden = photoList.length <= 1;
   }
-
   function removePhoto(item) {
     const index = photoList.indexOf(item);
     if (index < 0) return;
-    if (thumbs.children[index]) thumbs.children[index].remove();
+    const showing = photoList[current];
+    $("#album").children[index].remove();
     photoList.splice(index, 1);
-    if (!photoList.length) {
-      $(".gallery").hidden = true;
-      if (activeDialog === box) close();
-      return;
+    $(".gallery").hidden = !photoList.length;
+    if (activeDialog === box) {
+      if (!photoList.length) close();
+      else view(showing === item ? index : photoList.indexOf(showing));
     }
-    current = Math.min(current, photoList.length - 1);
-    view(current, false);
   }
-
   $(".gallery").hidden = !photoList.length;
-  photoList.forEach((item, idx) => {
-    const btn = element("button");
-    btn.type = "button";
-    btn.setAttribute("aria-label", text.photos + " " + (idx + 1));
+  photoList.forEach(item => {
+    const button = element("button");
+    button.type = "button";
+    button.setAttribute("aria-haspopup", "dialog");
     const img = element("img");
     img.loading = "lazy";
-    btn.append(img);
-    thumbs.append(btn);
+    button.append(img);
+    $("#album").append(button);
     photo(img, item.src, item.alt, () => removePhoto(item));
-    btn.addEventListener("click", () => view(photoList.indexOf(item), true));
+    button.addEventListener("click", () => {
+      view(photoList.indexOf(item));
+      show(box);
+    });
   });
-  syncCarousel(false);
-
-  $("#slide-prev").addEventListener("click", () => view(current - 1, true));
-  $("#slide-next").addEventListener("click", () => view(current + 1, true));
-  $("#thumb-prev").addEventListener("click", () => view(current - 1, true));
-  $("#thumb-next").addEventListener("click", () => view(current + 1, true));
-  $("#slide-open").addEventListener("click", () => {
-    show(box);
-    view(current, false);
-  });
-  $("#prev").addEventListener("click", () => view(current - 1, true));
-  $("#next").addEventListener("click", () => view(current + 1, true));
-
+  $("#prev").addEventListener("click", () => view(current - 1));
+  $("#next").addEventListener("click", () => view(current + 1));
   let touchStart;
   box.addEventListener("touchstart", e => { touchStart = e.touches.length === 1 ? e.touches[0] : null; });
   box.addEventListener("touchend", e => {
     if (!touchStart) return;
     const delta = e.changedTouches[0].clientX - touchStart.clientX;
     const vertical = e.changedTouches[0].clientY - touchStart.clientY;
-    if (Math.abs(delta) > Math.max(45, Math.abs(vertical))) view(current + (delta < 0 ? 1 : -1), true);
+    if (Math.abs(delta) > Math.max(45, Math.abs(vertical))) view(current + (delta < 0 ? 1 : -1));
     touchStart = null;
   });
   document.addEventListener("keydown", e => {
     if (!activeDialog) return;
     if (e.key === "Escape") { e.preventDefault(); close(); }
-    if (activeDialog === box && e.key === "ArrowLeft") view(current - 1, true);
-    if (activeDialog === box && e.key === "ArrowRight") view(current + 1, true);
+    if (activeDialog === box && e.key === "ArrowLeft") view(current - 1);
+    if (activeDialog === box && e.key === "ArrowRight") view(current + 1);
   });
 
   // Form RSVP

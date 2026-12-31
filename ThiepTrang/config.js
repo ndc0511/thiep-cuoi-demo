@@ -1,5 +1,5 @@
 // Đổi nội dung thiệp tại đây, lưu tệp dưới dạng UTF-8 và tải lại trang.
-// Mẫu 2: Phong bì Đỏ rượu vang vỏ sò & Thẻ ren kem (theo video Threads @thiepcuoiewedding).
+// Mẫu 2: Đỏ Nhung - Vàng Kim Cổ Điển (tham khảo phong cách EWedding #15).
 // Các số tài khoản và mã QR bên dưới chỉ dùng để minh họa.
 window.WEDDING = {
   DOMAIN: "https://thay-ten-mien.example/", // Đồng thời thay hai thẻ og: trong index.html.
@@ -39,9 +39,9 @@ window.WEDDING = {
     date: "2027-04-18", // YYYY-MM-DD
     lunarDate: "Nhằm ngày 12 tháng Ba năm Đinh Mùi",
     schedule: [
-      { time: "16:30", label: "Đón khách", icon: "camera-floral" },
-      { time: "17:00", label: "Lễ thành hôn", icon: "rings" },
-      { time: "18:00", label: "Khai tiệc", icon: "table-setting" },
+      { time: "16:30", label: "Đón khách" },
+      { time: "17:00", label: "Lễ thành hôn" },
+      { time: "18:00", label: "Khai tiệc" },
     ],
     endTime: "21:00",
     venue: "Dalat Palace Heritage Hotel",
@@ -50,11 +50,11 @@ window.WEDDING = {
     maps: "https://www.google.com/maps/search/?api=1&query=Dalat+Palace+Heritage+Hotel%2C+02+Tran+Phu%2C+Da+Lat",
   },
 
-  // Dùng phong bì nhung đỏ rượu & dấu sáp trái tim kem SVG đồng bộ với video mẫu.
+  // Để trống envelope để dùng phong bì đỏ nhung & sáp vàng SVG đồng bộ màu sắc.
   envelope: "",
   useSvgEnvelope: true,
-  petals: false, // Video mẫu giữ phong cách giấy nhung tối giản, không có hạt rơi.
-  branch: "./assets/calla-lily.svg",
+  petals: true, // Tự ẩn khi thiết bị yêu cầu giảm chuyển động.
+  branch: "./assets/hoa-lan.svg",
   texture: "./assets/paper.svg",
   music: "./assets/ngay-nay-nguoi-con-gai-nay.mp3",
   bgm: {
@@ -67,35 +67,9 @@ window.WEDDING = {
   },
   cover: "./assets/bia.jpg",
   coverAlt: "Cô dâu và chú rể trong nắng sớm",
-  bandPhotos: [
-    { src: "./assets/bia.jpg", alt: "Cô dâu và chú rể trong nắng sớm" },
-    { src: "./assets/khieu-vu.jpg", alt: "Điệu nhảy giữa vườn nắng" },
-    { src: "./assets/san-vuon.jpg", alt: "Sánh bước dưới hàng cây bên biệt thự" },
-  ],
   polaroids: [
-    { src: "./assets/san-vuon.jpg", alt: "Sánh bước dưới hàng cây" },
-    { src: "./assets/nhan-cuoi.jpg", alt: "Đôi nhẫn cưới" },
-  ],
-  timelinePhoto: "./assets/bia.jpg",
-  timelineAlt: "Khoảnh khắc cô dâu và chú rể",
-  closingPhoto: "./assets/bia.jpg",
-  closingAlt: "Khoảnh khắc tình tứ ngày cưới",
-  story: [
-    {
-      year: "2021",
-      title: "Khởi đầu từ những điều bình thường",
-      body: "Một buổi chiều mưa nhẹ tình cờ quen nhau, từ vài câu chuyện vu vơ rồi trở thành thói quen mỗi ngày. Chẳng cần ồn ào, sự chân thành âm thầm kéo hai người lại gần hơn.",
-    },
-    {
-      year: "2023",
-      title: "Đồng hành và thấu hiểu",
-      body: "Đi qua nhiều cột mốc vui buồn của công việc và cuộc sống, chúng mình học cách lắng nghe, nhường nhịn và trân trọng từng khoảnh khắc nhỏ bé bên nhau.",
-    },
-    {
-      year: "2026",
-      title: "Một hành trình mới",
-      body: "Sau tất cả những yêu thương và chờ đợi, chúng mình quyết định nắm tay nhau bước sang chương mới của cuộc đời — xây dựng một mái ấm đầy tiếng cười.",
-    },
+    { src: "./assets/san-vuon.jpg", alt: "Sánh bước dưới hàng cây", caption: "Khởi đầu hành trình" },
+    { src: "./assets/nhan-cuoi.jpg", alt: "Đôi nhẫn cưới", caption: "Lời hẹn trăm năm" },
   ],
   album: [
     { src: "./assets/san-vuon.jpg", alt: "Sánh bước dưới hàng cây" },
@@ -123,42 +97,43 @@ window.WEDDING = {
     nextTrack: "Bài sau",
     retryMusic: "Chạm để phát nhạc",
     saveDate: "Save the Date",
-    newChapter: "Một chương mới sắp bắt đầu",
-    invitation: "Trân trọng kính mời bạn tới dự lễ thành hôn của hai gia đình chúng mình.",
-    organizedAt: "Được tổ chức vào lúc",
-    venuePrefix: "Tại",
-    calendarLabel: "Lịch ngày cưới",
+    motto: "Trăm năm tình viên mãn",
+    invitation: "Đến dự lễ thành hôn và chung vui cùng hai gia đình trong bữa tiệc thân mật của chúng mình.",
+    welcome: "Sự hiện diện của bạn là niềm hạnh phúc lớn lao của hai gia đình!",
+    familyHeading: "Cô dâu & Chú rể",
+    familyIntro: "Hai bên gia đình",
+    dateHeading: "Ngày chung đôi",
+    calendarLabel: "Lễ cưới & Tiệc cưới",
     month: "Tháng",
     yearLabel: "Năm",
     weekdays: ["T2", "T3", "T4", "T5", "T6", "T7", "CN"],
     days: ["Chủ nhật", "Thứ hai", "Thứ ba", "Thứ tư", "Thứ năm", "Thứ sáu", "Thứ bảy"],
-    countdown: "Đếm ngược ngày vui",
+    countdown: "Cùng đếm ngược",
     units: ["Ngày", "Giờ", "Phút", "Giây"],
     started: "Ngày vui đã đến!",
     finished: "Cảm ơn bạn đã cùng chúng mình lưu giữ ngày đáng nhớ này.",
     download: "Tải lịch cưới (.ics)",
     calendarFile: "le-thanh-hon.ics",
-    timelineHeading: "Timeline",
-    storyTitle: "Story",
-    storySub: "of love",
+    venueLabel: "Địa điểm tổ chức",
     directions: "Chỉ đường Google Maps",
-    photos: "Album ảnh cưới",
+    photos: "Our Album",
+    galleryHeading: "Khoảnh khắc của chúng mình",
     previous: "Ảnh trước",
     next: "Ảnh sau",
     close: "Đóng",
     rsvp: "Hồi âm",
     confirm: "Xác nhận tham dự",
-    deadline: "Chúng mình rất mong được đón bạn trong ngày vui này. Vui lòng hồi âm trước ngày 05/04/2027 để chúng mình đón tiếp thật chu đáo nhé!",
+    deadline: "Mong bạn hồi âm trước ngày 05/04/2027 để chúng mình đón tiếp thật chu đáo.",
     name: "Họ và tên",
-    nameHint: "Tên của bạn là gì?",
+    nameHint: "Nhập họ tên của bạn",
     side: "Bạn là khách của bên nào?",
-    attendance: "Bạn sẽ tham dự chứ?",
+    attendance: "Bạn sẽ đến chung vui chứ?",
     yes: "Sẽ tham dự",
     no: "Không thể đến",
     count: "Số người tham dự",
     countHint: "Tính cả bạn",
     wish: "Lời chúc",
-    wishHint: "Gửi lời chúc đến cô dâu và chú rể…",
+    wishHint: "Gửi vài lời chúc đến cô dâu và chú rể…",
     submit: "Gửi lời chúc & xác nhận",
     sending: "Đang gửi…",
     sent: "Đã gửi xác nhận. Cảm ơn bạn đã hồi âm!",
@@ -174,8 +149,8 @@ window.WEDDING = {
     copy: "Sao chép STK",
     copied: "Đã sao chép số tài khoản.",
     manualCopy: "Hãy nhấn giữ số tài khoản để sao chép.",
-    thanks: "Thank you!",
-    farewell: "Hẹn gặp bạn trong ngày đặc biệt nhất của chúng mình. Sẽ thật hạnh phúc khi có bạn ở đó, cùng sẻ chia niềm vui và chứng kiến khoảnh khắc ý nghĩa này.",
+    thanks: "Lời cảm ơn",
+    farewell: "Cảm ơn bạn đã dành thời gian đọc thiệp. Hẹn gặp bạn trong ngày chúng mình về chung một nhà!",
     backTop: "Về đầu thiệp",
   },
 
